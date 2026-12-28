@@ -2,10 +2,11 @@
   "sdk": 1,
   "id": "bluepilot",
   "name": "BluePilot: hybrid gauges, lead overlay, confidence ball",
-  "version": "0.2.2",
+  "version": "0.2.9",
   "author": "CommaView",
   "forks": ["bluepilot"],
-  "description": "What BluePilot (BluePilotDev/bluepilot) draws on top of sunnypilot's onroad screen, each where the driver turned it on in BluePilot's settings: the Ford hybrid battery and power flow gauges, the brake lights, the lateral mode letter (A / C / OP), the confidence ball, the pulsing blind spot screen edges, BluePilot's lane lines, the radar lead overlay (distance, speed, time gap) and the comma four's lower-right complication. BluePilot only.",
+  "designs": ["comma3x", "comma4"],
+  "description": "What BluePilot (BluePilotDev/bluepilot) draws on top of sunnypilot's onroad screen, each where the driver turned it on in BluePilot's settings: the Ford hybrid battery and power flow gauges, the brake lights, the lateral mode letter (A / C / OP), the confidence ball, the pulsing blind spot screen edges, BluePilot's lane lines and road edges, the radar lead overlay (distance, speed, time gap) for both leads and the comma four's lower-right complication. BluePilot only. For BluePilot's own look: drawn on the app's comma 3X and comma four designs, which match BluePilot's screen, and never on CommaView's own design. Its lead overlay's radar and vision symbols are the BluePilot authors' artwork, used under BluePilot's repository licences (see its README).",
   "license": "MIT",
   "runtime": {
     "entry": "export.py",

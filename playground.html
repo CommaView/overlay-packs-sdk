@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Overlay playground · CommaView SDK</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:auto;padding:clamp(14px,4vw,46px);max-width:1220px;background:#0a1420;color:#f2f7fc;font:16px/1.45 system-ui}
+main{display:grid;grid-template-columns:minmax(285px,1fr) minmax(0,2fr);gap:20px}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}h2{font-size:18px}
+section{background:#122133;border:1px solid #304459;border-radius:18px;padding:18px;min-width:0}
+small,p{color:#bdcdde;font-size:14px}small{display:block}a,strong,output{color:#74e4cd}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #50687d;border-radius:9px;padding:9px;background:#0a1827;max-width:100%;min-height:44px}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#1b4249;border-color:#74e4cd}
+button:disabled{opacity:.5;cursor:default}input,textarea{width:100%;accent-color:#74e4cd}
+label{display:block;font-size:14px;font-weight:600}label>*{display:block;margin:5px 0 10px}
+textarea,code{font:14px/1.45 ui-monospace,monospace}textarea{resize:vertical}
+#fields{display:grid;gap:6px;overflow:auto;max-height:620px;padding:4px}
+#fields button{text-align:left;overflow-wrap:anywhere}#fields output{float:right;margin-left:6px;font-size:14px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row label{flex:1 1 110px}
+#scene{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:10px;margin:12px 0;background:linear-gradient(#6593bb,#e1e4d2 48%,#53684a 48%,#2d4938)}
+#scene:before,#scene:after{content:"";position:absolute;inset:48% 0 0;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);background:#374253}
+#scene:after{background:#eee;clip-path:polygon(48% 0,48% 2%,11% 100%,9% 100%,48% 0,52% 0,91% 100%,89% 100%,52% 2%,52% 0)}
+#sample{position:absolute;z-index:1;white-space:pre;transform:translate(-50%,-50%);font-family:monospace;text-shadow:0 1px 4px #000}
+#report{margin-bottom:14px}#json{margin:10px 0 0}#copy{margin-left:auto}
+footer{margin:20px 0}code{overflow-wrap:anywhere}
+@media(max-width:750px){main{grid-template-columns:1fr}#fields{max-height:200px}section{padding:12px}}
+</style>
+<strong>COMMAVIEW &nbsp; / &nbsp; PACK SDK</strong>
+<h1>Overlay playground</h1>
+<p><a href="gallery.html">Remix an example HUD in the gallery →</a></p>
+<p>Build a text layer locally. The road and values are simulated. Check the final layout in Studio.</p>
+<main>
+<section>
+<h2>App fields</h2>
+<p>Works in standalone and runtime packs at levels 3 and 4. A missing signal reads as null. Your own <code>ext.*</code> fields need Python and are outside this sample.</p>
+<label>Search by name or unit<input type="search" id="query" placeholder="Try lead or m/s"></label>
+<p>Select a field, then insert it at the cursor.</p>
+<div id="fields"></div>
+</section>
+<section>
+<div class="row">
+<label>Scenario<select id="scenario"><option>Following</option><option>Clear road</option><option>Stopped</option></select></label>
+<label>Example<select id="example"></select></label>
+</div>
+<div id="scene"><span id="sample"></span></div>
+<small id="report" role="status"></small>
+<label>Text template<input id="text" maxlength="512" autocomplete="off" spellcheck="false"></label>
+<div class="row"><button id="insert"></button><button id="reset">Reset example</button></div>
+<p>Use {field}, {number|0}, {number|0.0} or {number|0.00}. See the <a href="docs/overlay-packs.md#text-with-live-values">full format</a> for expressions and dates.</p>
+<div class="row">
+<label>Horizontal<input id="x" type="range" min="0" max="100" value="50"></label>
+<label>Vertical<input id="y" type="range" min="0" max="100" value="22"></label>
+<label>Size<input id="size" type="range" min="2" max="12" value="7"></label>
+<label>Color<input id="color" type="color" value="#ffffff"></label>
+</div>
+<div class="row"><label for="json">Layer for overlay.json</label><button id="copy">Copy layer</button></div>
+<textarea id="json" rows="8" readonly spellcheck="false"></textarea>
+<small>Paste this object into the layers array. Leave the pack ID and level in place.</small>
+</section>
+</main>
+<footer>
+<h2>Check before sharing</h2>
+<p>Review any export.py before running it. Replace my-pack with the folder name.</p>
+<code>python3 tools/check-pack.py my-pack --publish-check</code>
+<p>This checks the bundle locally and lists remaining manual steps. <a href="README.md">Getting started and submission guide</a></p>
+</footer>
+<script type="application/json" id="data">
+{
+  "examples": {
+    "Speed": "{speed|0} {speedUnit}",
+    "Lead distance": "Lead {lead.distance|0.0} m",
+    "Time gap": "{lead.gap|0.0} s",
+    "Set speed": "Set {setSpeed|0}",
+    "Acceleration": "{car.aEgo|0.00} m/s²"
+  },
+  "fields": {
+    "speed": ["Display speed · see speedUnit",72,55.92,0],
+    "speedUnit": ["Display unit","km/h","mph","km/h"],
+    "metric": ["Metric units",true,false,true],
+    "setSpeed": ["Cruise setting · display units",75,60,null],
+    "speedLimit": ["Detected limit · display units",80,55,null],
+    "speedLimitOver": ["Above limit",false,true,false],
+    "car.vEgo": ["Vehicle speed · m/s",20,25,0],
+    "car.aEgo": ["Acceleration · m/s²",0.32,-0.12,0],
+    "car.speedValid": ["Current speed telemetry · null on older apps",true,true,true],
+    "device.cpuTemp": ["CPU temperature · °C",72,68,null],
+    "device.gpuTemp": ["GPU temperature · °C",66,null,59],
+    "car.standstill": ["Stopped",false,false,true],
+    "car.steeringAngle": ["Steering · degrees left positive",2.1,-3,0],
+    "car.gear": ["Gear name · needs runtime support","drive","drive",null],
+    "lead.present": ["Vehicle ahead",true,false,true],
+    "lead.distance": ["Distance · m",32.5,null,4],
+    "lead.gap": ["Time gap · s above 1 m/s",1.625,null,null],
+    "lead.speed": ["Lead speed · m/s",18,null,0],
+    "lead.vRel": ["Relative speed · m/s",-2,null,0],
+    "lead.yRel": ["Lateral offset · m",0.2,null,0.1],
+    "lead2.present": ["Second lead",true,false,false],
+    "lead2.distance": ["Second lead distance · m",60,null,null],
+    "lead2.gap": ["Second time gap · s above 1 m/s",3,null,null],
+    "lead2.speed": ["Second lead speed · m/s",20,null,null],
+    "lead2.vRel": ["Second relative speed · m/s",0,null,null],
+    "lead2.yRel": ["Second lateral offset · m",-0.2,null,null],
+    "engaged": ["System engaged",true,true,false],
+    "steer.torque": ["Normalized torque · −1 to 1",0.3,-0.15,null],
+    "blinker.left": ["Left indicator",false,true,false],
+    "blinker.right": ["Right indicator",false,false,true],
+    "blindspot.left": ["Left blind spot",true,false,false],
+    "blindspot.right": ["Right blind spot",false,true,false],
+    "alert": ["Alert visible",false,false,true],
+    "alert.text1": ["First alert line",null,null,"Vehicle stopped"],
+    "path.length": ["Model path reach · m",105,120,40],
+    "model.accel": ["Model acceleration · m/s²",0.3,-0.1,0],
+    "clock": ["Frame time · epoch ms",1760000000000,1760000010000,1760000020000],
+    "theme": ["App appearance","dark","light","dark"],
+    "view.aspect": ["View width / height",1.778,1.778,1.778],
+    "reduceMotion": ["Reduced motion",false,false,true]
+  }
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const {fields, examples} = JSON.parse(byId("data").textContent);
+const text = byId("text"), sample = byId("sample"), json = byId("json");
+let selected = "speed";
+const value = key => fields[key][byId("scenario").selectedIndex + 1];
+
+function selectField(key) {
+  selected = key;
+  byId("insert").textContent = "Insert {" + key + "}";
+  for (const button of byId("fields").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.key === key));
+  }
+}
+
+function listFields() {
+  const list = byId("fields"), query = byId("query").value.trim().toLowerCase();
+  list.replaceChildren();
+  for (const [name, [description]] of Object.entries(fields)) {
+    if (!(name + " " + description).toLowerCase().includes(query)) continue;
+    const button = document.createElement("button");
+    const output = document.createElement("output"), note = document.createElement("small");
+    button.dataset.key = name;
+    output.textContent = String(value(name));
+    note.textContent = description;
+    button.append(output, name, note);
+    button.onclick = () => selectField(name);
+    list.append(button);
+  }
+  if (!list.children.length) list.textContent = "No sample fields match. Try another term.";
+  const visible = Array.from(list.children).map(button => button.dataset.key);
+  selectField(visible.includes(selected) ? selected : visible[0] ?? selected);
+  byId("insert").disabled = !list.children.length;
+}
+
+// Match PackTemplate.fixed for the sample value range, including negative half-steps.
+function displayValue(item, format) {
+  if (typeof item !== "number") return String(item);
+  const places = format === undefined ? 2 : format === "0" ? 0 : format.length - 2;
+  const scale = 10 ** places;
+  const scaled = Math.round(Math.abs(item) * scale);
+  const sign = item < 0 && scaled ? "-" : "";
+  const digits = sign + (scaled / scale).toFixed(places);
+  return format === undefined ? digits.replace(/0+$/, "").replace(/[.]$/, "") : digits;
+}
+
+function interpolate(source) {
+  if (!source.trim() || source.length > 512) throw Error("Enter 1–512 characters.");
+  let count = 0, missing = 0;
+  const result = source.replace(/\{([^{}]*)\}|[{}]/g, (_, token) => {
+    if (++count > 16) throw Error("Use at most 16 fields.");
+    const [key, format, extra] = (token ?? "").split("|");
+    if (!Object.hasOwn(fields, key) || extra !== undefined) throw Error("Use a field from the list inside each pair of braces.");
+    const item = value(key);
+    if (format !== undefined && (!/^0(\.00?)?$/.test(format) || !fields[key].slice(1).some(v => typeof v === "number"))) {
+      throw Error("Only numbers support 0, 0.0 and 0.00 here.");
+    }
+    if (item === null) { missing++; return "--"; }
+    return displayValue(item, format);
+  });
+  if (!count && [...source].length > 48) throw Error("Use at most 48 characters for static text.");
+  return count && count === missing ? "" : [...result].slice(0, 64).join("");
+}
+
+function render() {
+  byId("copy").textContent = "Copy layer";
+  const layer = {type:"text", text:text.value, x:byId("x").value/100, y:byId("y").value/100,
+    anchor:"center", size:byId("size").value/100, color:byId("color").value, font:"mono", outline:"#000000C0"};
+  try {
+    sample.textContent = interpolate(layer.text);
+    Object.assign(sample.style, {left:layer.x*100+"%", top:layer.y*100+"%", fontSize:layer.size*56.25+"cqw", color:layer.color});
+    const bounds = sample.getBoundingClientRect(), scene = byId("scene").getBoundingClientRect();
+    const clipped = bounds.left < scene.left || bounds.right > scene.right || bounds.top < scene.top || bounds.bottom > scene.bottom;
+    byId("report").textContent = !sample.textContent ? "Hidden because all referenced fields are missing." :
+      clipped ? "Part of the text is outside the preview. Move it inward or reduce the size." : "Approximate preview · text centered on the chosen position";
+    json.value = JSON.stringify(layer, null, 2);
+  } catch (error) {
+    sample.textContent = json.value = "";
+    byId("report").textContent = error.message;
+  }
+  byId("copy").disabled = !json.value;
+}
+
+function reset() {
+  text.value = examples[byId("example").value];
+  for (const id of ["x","y","size","color"]) byId(id).value = byId(id).defaultValue;
+  render();
+}
+for (const name of Object.keys(examples)) byId("example").add(new Option(name, name));
+byId("scenario").onchange = () => { listFields(); render(); };
+byId("example").onchange = byId("reset").onclick = reset;
+byId("query").oninput = listFields;
+byId("insert").onclick = () => {
+  text.setRangeText("{" + selected + "}", text.selectionStart, text.selectionEnd, "end");
+  text.focus();
+  render();
+};
+for (const id of ["text","x","y","size","color"]) byId(id).oninput = render;
+byId("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(json.value); byId("copy").textContent = "Copied"; }
+  catch { json.focus(); json.select(); byId("copy").textContent = "Selection ready to copy"; }
+};
+window.addEventListener("resize", render);
+listFields();
+reset();
+</script>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Remix gallery · CommaView SDK</title>
+<script type="application/json" id="designs">
+[
+  {
+    "name": "Blue hour", "credit": "CommaView example",
+    "description": "A left-hand gauge with the gear beside it. The clock uses 24-hour time.",
+    "layout": {"format":1,"hide":[],"widgets":[
+      {"widget":"speed-gauge","x":0.035,"y":0.04,"width":0.21,"height":0.37,"options":{"color":"#7CE7FF","font":"mono"}},
+      {"widget":"gear","x":0.255,"y":0.075,"width":0.075,"height":0.135,"options":{"color":"#A4ECFF"}},
+      {"widget":"clock","x":0.73,"y":0.065,"width":0.23,"height":0.12,"options":{"hours":"24","color":"#D5F5FF"}}
+    ]}
+  },
+  {
+    "name": "Golden mile", "credit": "CommaView example",
+    "description": "An amber speed panel opposite a round speed limit sign. A small timer tracks drive duration.",
+    "layout": {"format":1,"hide":[],"widgets":[
+      {"widget":"speed-limit","x":0.04,"y":0.055,"width":0.12,"height":0.215,"options":{"style":"round"}},
+      {"widget":"speed","x":0.765,"y":0.05,"width":0.195,"height":0.28,"options":{"color":"#FFD387","panel":true}},
+      {"widget":"drive-time","x":0.04,"y":0.8,"width":0.185,"height":0.14,"options":{"panel":"#241D11DC","color":"#FFD387"}}
+    ]}
+  },
+  {
+    "name": "Postcard", "credit": "CommaView example",
+    "description": "A caption and a 12-hour clock frame the bottom of the view. Change the caption in Label.",
+    "layout": {"format":1,"hide":[],"widgets":[
+      {"widget":"label","x":0.04,"y":0.82,"width":0.34,"height":0.115,"options":{"text":"WEEKEND","color":"#FFD8EC","panel":"#311731D9","font":"mono"}},
+      {"widget":"clock","x":0.62,"y":0.82,"width":0.34,"height":0.115,"options":{"hours":"12","color":"#FFD8EC","font":"inter"}}
+    ]}
+  },
+  {
+    "name": "Wayfinder", "credit": "CommaView example",
+    "description": "Speed at the top and the street below. The road name appears only when the fork supplies one.",
+    "layout": {"format":1,"hide":[],"widgets":[
+      {"widget":"speed","x":0.405,"y":0.04,"width":0.19,"height":0.28,"options":{"color":"#CAFFE8","panel":true,"font":"mono"}},
+      {"widget":"road-name","x":0.26,"y":0.835,"width":0.48,"height":0.11,"options":{"panel":"#09251DE0","color":"#CAFFE8"}}
+    ]}
+  }
+]
+</script>
+<script>
+"use strict";
+// Preserve Kotlin Double spelling at the road edges and for numeric options.
+// The only integer field in a format-1 design is its root format number.
+function layoutJson(value, root = false) {
+  if (Array.isArray(value)) return "[" + value.map(item => layoutJson(item)).join(",") + "]";
+  if (value !== null && typeof value === "object") {
+    return "{" + Object.entries(value).map(([key, item]) =>
+      JSON.stringify(key) + ":" + (root && key === "format" ? JSON.stringify(item) : layoutJson(item))
+    ).join(",") + "}";
+  }
+  if (typeof value === "number" && value !== 0 && (Math.abs(value) < 0.001 || Math.abs(value) >= 1e7)) {
+    const [mantissa, exponent] = value.toExponential().split("e");
+    return (mantissa.includes(".") ? mantissa : mantissa + ".0") + "E" + Number(exponent);
+  }
+  if (Number.isInteger(value)) return value.toFixed(1);
+  return JSON.stringify(value);
+}
+function designCode(layout) {
+  const bytes = new TextEncoder().encode(layoutJson(layout, true));
+  return "CVHUD1." + btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_");
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(14px,4vw,46px);max-width:1180px;background:#0a1420;color:#f2f7fc;font:16px/1.5 system-ui;color-scheme:dark}
+header,footer,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+a,strong{color:#74e4cd}a{padding:10px 0}h1,h2,p{margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em}h2{font-size:23px;letter-spacing:-.03em}
+p,small{color:#bdcdde}small{font-size:14px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:18px;margin:22px 0}
+article{background:#122133;border:1px solid #304459;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+svg{display:block;width:100%}.body{padding:18px;display:flex;flex-direction:column;flex:1}
+.widgets{margin:auto 0 16px;color:#d5e6f8}
+button,textarea,select{font:inherit;min-height:44px;border-radius:10px;border:1px solid #50687d;color:inherit;background:#0a1827;padding:8px 12px}
+button,select{cursor:pointer}label,select{max-width:100%}button{background:#74e4cd;color:#0a2223;font-weight:650;border:none}
+button:hover{background:#adf6ea}textarea{font:14px/1.5 monospace;width:100%;resize:vertical}
+summary{cursor:pointer;padding:12px 0}details{margin-top:6px}
+[role=status]{display:block;color:#a6e9df}
+footer{padding-top:16px;border-top:1px solid #304459}
+</style>
+<header><strong>COMMAVIEW &nbsp; / &nbsp; PACK SDK</strong><a href="playground.html">Explore app fields →</a></header>
+<h1>Remix gallery</h1>
+<p>Copy a design code. In a compatible CommaView app, open <b>Display → Your designs → New design → Paste design code</b>.
+Review the preview, name your copy and choose Create. Your current HUD stays selected.</p>
+<div class="row">
+<small>Offline illustrations with simulated data. Actual sizes and available signals vary.</small>
+<label>Preview <select id="mode"><option>Driving</option><option>Limited data</option></select></label>
+</div>
+<main></main>
+<noscript>Enable JavaScript locally to preview designs and copy their codes.</noscript>
+<footer>
+<span>Have an original layout to share?</span>
+<a href="CONTRIBUTING.md#contribute-a-gallery-design">Contribute a design for review →</a>
+</footer>
+<template id="card">
+<article>
+  <svg viewBox="0 0 800 450" role="img">
+    <rect width="800" height="450" fill="#506e94"/>
+    <circle cx="562" cy="153" r="44" fill="#ffc68f"/>
+    <path d="M0 190L139 90 223 160 283 104 404 217 536 143 618 184 717 102 800 158V450H0" fill="#334762"/>
+    <path d="M0 139L181 222 302 190 415 237 648 170 800 204V450H0" fill="#203e42"/>
+    <path d="M0 360L378 230H422L800 360V450H0" fill="#273342"/>
+    <path d="M388 231L20 450M412 231L780 450" stroke="#8193a7" stroke-width="5"/>
+    <path d="M398 242H402L403 251H397ZM396 269H404L406 293H394ZM393 337H407L414 411H386Z" fill="#ffcf83"/>
+  </svg>
+  <div class="body">
+    <h2></h2><p></p><small class="widgets"></small>
+    <div class="row"><small class="credit"></small><button>Copy design code</button></div>
+    <small role="status"></small>
+    <details><summary>View code</summary><textarea rows="3" readonly spellcheck="false"></textarea></details>
+  </div>
+</article>
+</template>
+<script>
+const names = {
+  "speed": "Speed", "speed-gauge": "Speed gauge", "clock": "Clock", "gear": "Gear",
+  "label": "Label", "speed-limit": "Speed limit", "drive-time": "Drive time", "road-name": "Road name"
+};
+const optional = new Set(["gear","speed-limit","drive-time","road-name"]);
+const mode = document.getElementById("mode");
+const designs = JSON.parse(document.getElementById("designs").textContent);
+
+function shape(parent, tag, attrs) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+  parent.append(element);
+  return element;
+}
+
+function draw(parent, {widget, x, y, width, height, options}) {
+  const w = width * 800, h = height * 450, r = Math.min(w, h) / 2;
+  const group = shape(parent, "g", {transform:"translate(" + (x*800+w/2) + " " + (y*450+h/2) + ")"});
+  const ink = options.color || "#ffffff";
+  const font = options.font === "mono" || (widget === "clock" && !options.font) ? "monospace" : "system-ui";
+  function text(value, size, offset = 0, color = ink) {
+    shape(group, "text", {x:0, y:offset, "text-anchor":"middle", "dominant-baseline":"central",
+      "font-size":size, "font-family":font, "font-weight":650, fill:color}).textContent = value;
+  }
+  if (options.panel) {
+    shape(group,"rect",{x:-w/2, y:-h/2, width:w, height:h, rx:h*0.2,
+      fill:options.panel === true ? "#000000A0" : options.panel});
+  }
+  switch (widget) {
+    case "speed":
+      text("72", h*0.62, -h*0.08);
+      text("km/h", h*0.18, h*0.36);
+      break;
+    case "speed-gauge":
+      for (const [amount, stroke] of [[75,"#ffffff30"],[45,ink]]) {
+        shape(group,"circle",{cx:0, cy:0, r:r*0.8, fill:"none", stroke, "stroke-width":r*0.16,
+          pathLength:100, "stroke-dasharray":amount+" 100", transform:"rotate(135)"});
+      }
+      text("72", r*0.6, 0, "#fff");
+      text("km/h", r*0.22, r*0.5, "#fff");
+      break;
+    case "gear":
+      shape(group,"circle",{r:r*0.96, fill:"#000000A0"});
+      text("D",r*1.1);
+      break;
+    case "speed-limit":
+      shape(group,"circle",{r:r*0.86, fill:"white", stroke:"#e21b1b", "stroke-width":r*0.2});
+      text("80",r*0.72,0,"#111");
+      break;
+    case "clock": text(options.hours === "12" ? "4:28 PM" : "16:28",h*0.8); break;
+    case "drive-time": text("0:42", h*0.58); break;
+    case "label": text(options.text, h*0.6); break;
+    case "road-name": text("Lake Road", h*0.6); break;
+  }
+  return group;
+}
+
+function addCard(design) {
+  const card = document.getElementById("card").content.firstElementChild.cloneNode(true);
+  const get = selector => card.querySelector(selector);
+  get("h2").textContent = design.name;
+  get("p").textContent = design.description;
+  get(".credit").textContent = design.credit;
+  const svg = get("svg");
+  const widgets = design.layout.widgets.map(item => ({item, group:draw(svg,item)}));
+  function update() {
+    const labels = [];
+    for (const {item, group} of widgets) {
+      const hidden = mode.selectedIndex === 1 && optional.has(item.widget);
+      group.style.display = hidden ? "none" : "";
+      labels.push(names[item.widget] + (hidden ? " (hidden)" : ""));
+    }
+    get(".widgets").textContent = labels.join(" · ");
+    svg.setAttribute("aria-label", design.name + " · " + labels.join(", "));
+  }
+  mode.addEventListener("change", update);
+  update();
+  const field = get("textarea"), status = get("[role=status]");
+  field.value = designCode(design.layout);
+  field.setAttribute("aria-label",design.name + " design code");
+  get("button").setAttribute("aria-label","Copy design code for " + design.name);
+  get("button").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "Copied " + design.name + ".";
+    } catch {
+      get("details").open = true;
+      field.focus();
+      field.select();
+      status.textContent = "Copy the selected code using your device’s Copy command.";
+    }
+  };
+  document.querySelector("main").append(card);
+}
+designs.forEach(addCard);
+</script>
+</html>

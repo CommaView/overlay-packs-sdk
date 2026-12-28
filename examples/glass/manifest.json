@@ -1,0 +1,22 @@
+{
+  "sdk": 1,
+  "id": "glass",
+  "name": "Glass",
+  "version": "0.1.1",
+  "author": "CommaView",
+  "description": "An onroad screen of its own, inspired by an electric car's instrument display. The camera as it is, and down the left a card in the app's theme (white in light, black in dark): the gear, the speed and its unit, the wheel with the set speed, the speed-limit sign and the turn signals, over a car view where the road curves with openpilot's path, the lane's lines turn blue while it steers, a blue band runs ahead of your car to the car in front, and a car in your blind spot shows red. Choose it in Display › Screen. Drawn by the app alone (standalone): nothing is installed on the comma, so it works on every fork.",
+  "license": "MIT",
+  "overlay": "overlay.json",
+  "forks": [
+    "openpilot",
+    "sunnypilot",
+    "starpilot",
+    "xnor",
+    "adventurepilot",
+    "teslahw1",
+    "bluepilot",
+    "carrotpilot",
+    "dragonpilot",
+    "opgm"
+  ]
+}

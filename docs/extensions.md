@@ -32,11 +32,12 @@ A pack that needs nothing from the comma (a clock, a speed readout) can leave ou
 
 | Pack | For | Shows |
 | --- | --- | --- |
-| [`bluepath`](../examples/bluepath) | TonyBinheWu/sunnypilot's hkg-enhanced | The worked example: the blue path and predicted stop marker, as a pack. |
-| [`carrot-hud`](../examples/carrot-hud) | carrotpilot, comma 3X | carrotpilot's own HUD additions: its follow-distance line with its label pinned beside it, its speed limit / speed camera box (blinking for a camera) and the distance box at the lead car. Its [README](../examples/carrot-hud/README.md) says what it leaves out, and why. |
-| [`bluepilot`](../examples/bluepilot) | BluePilot (BluePilotDev/bluepilot), the app's comma 3X and comma four designs (level 2) | What BluePilot draws on top of sunnypilot's screen, each where its own setting turns it on. Its [README](../examples/bluepilot/README.md) catalogues every element BluePilot adds and what the pack does with each. |
-| [`dragonpilot-hud`](../examples/dragonpilot-hud) | dragonpilot, the app's comma 3X design (level 2) | dragonpilot's own comma 3X additions: its rainbow path, the lead's speed, distance and time to reach it, its radar tracks, the blinker and blind spot bars, its torque bar, and its hide-the-HUD-above-a-speed setting. Its [README](../examples/dragonpilot-hud/README.md) lists every addition. |
+| [`bluepath`](../examples/bluepath) | TonyBinheWu/openpilot's hkg-enhanced | The worked example: the blue path and predicted stop marker, as a pack. |
+| [`carrot-hud`](../examples/carrot-hud) | carrotpilot, comma 3X | carrotpilot's own HUD additions: its follow-distance line with its label pinned beside it and its speed limit / speed camera box (blinking for a camera). Its [README](../examples/carrot-hud/README.md) says what it leaves out, and why. |
+| [`bluepilot`](../examples/bluepilot) | BluePilot (BluePilotDev/bluepilot), the app's comma 3X and comma four designs | What BluePilot draws on top of sunnypilot's screen, each where its own setting turns it on. Its [README](../examples/bluepilot/README.md) catalogues every element BluePilot adds and what the pack does with each. |
+| [`dragonpilot-hud`](../examples/dragonpilot-hud) | dragonpilot, the app's comma 3X design | dragonpilot's own comma 3X additions: its rainbow path, the lead's speed, distance and time to reach it, its radar tracks, the blinker and blind spot bars, its torque bar, and its hide-the-HUD-above-a-speed setting. Its [README](../examples/dragonpilot-hud/README.md) lists every addition. |
 | [`commaview-overlay`](../examples/commaview-overlay) | any comma, any fork | CommaView's own onroad design redrawn as a standalone pack and offered as a design of its own. |
+| [`glass`](../examples/glass) | any comma, any fork | An onroad screen of its own (level 4), inspired by an electric car's instrument display: its gauges, a thin path and a car view of your car and openpilot's leads. Standalone, offered as a design of its own. |
 | [`datetime`](../examples/datetime) | any comma, any fork | A dashcam-style date and time stamp, bottom left. Standalone: nothing goes on the comma. |
 | [`shapes`](../examples/shapes) | any comma, any fork | The shapes, pictures and groups at once: a speed gauge, a blinking dot, a speed bar, a picture turning in a group, a badge pinned to the lead car and dots pinned to the path. Standalone. |
 | [`pack-test`](../examples/pack-test) | any comma, any fork | Tests the whole pipeline: see below. |
@@ -94,7 +95,8 @@ them work.
 | `id` | 1–32 characters of `a-z`, `0-9` and `-`, not starting with `-`. The pack's folder's name, and the key in `uiStateOnroad.ext`. |
 | `name` | 1–64 characters. |
 | `version` | 1–32 of `0-9 A-Z a-z . + -`. |
-| `forks` | Optional: the forks the pack is for, at most 16 fork ids (`a-z`, `0-9`, `-`), none twice. The catalog offers the pack to commas running them. The forks CommaView lists are in [`tools/listed-forks.json`](../tools/listed-forks.json); a fork it doesn't list is warned of, not refused. An official pack names at least one, each a listed fork. |
+| `forks` | Optional: the forks the pack is for, at most 16 fork ids (`a-z`, `0-9`, `-`), none twice. The catalog offers the pack to commas running them. The forks CommaView lists are in [`tools/listed-forks.json`](../tools/listed-forks.json); a fork it doesn't list is warned of, not refused. An official pack names at least one, each a listed fork; check-pack holds any pack whose author is `CommaView` to that. |
+| `designs` | Optional: the app's designs the pack may draw on (its layers may still draw on fewer), from `comma3x`, `comma4` and `commaview` (the overlay's `screen` ids), e.g. `["comma3x", "comma4"]`. Without it the pack draws on every design. With it, the app draws the pack only while one of those is on screen and the store says which designs it's for. Use it for a pack that brings a fork's own look to the app's designs of that fork, never on CommaView's design; leave it out for a pack that customizes any design. At least one, none twice: the catalog's rule, which `tools/check-pack.py` holds it to. A pack with `designs` has no `preview-<design>.png` for a design it leaves out. A pack offered as its own design (overlay.json's `"design"`) is drawn there whatever it says. |
 | `runtime` | The runtime half. Left out only by a [standalone pack](#standalone-packs). |
 | `runtime.entry` | The Python file, inside the pack's folder. Default `export.py`. |
 | `runtime.services` | Services your pack reads (up to 8): a new message of one makes the comma send `uiStateOnroad` again. Only services the fork's UI already subscribes to have messages; a pack can't subscribe to more. |
@@ -148,7 +150,7 @@ your pack to the same ones.
 | All payloads | 16 KiB together in one frame: over it, the largest block is left out of that frame, then the next largest, until the rest fit (the pack isn't turned off). |
 | For the run | A pack turned off for one of these stays off through a reload another pack's change causes, until the UI restarts or it's installed again. |
 | Packs | At most 8 are read. |
-| Sizes | `manifest.json` at most 16 KiB, `export.py` at most 256 KiB, `overlay.json` at most 192 KiB, the bundle at most 512 KiB. |
+| Sizes | `manifest.json` at most 16 KiB, `export.py` at most 256 KiB, `overlay.json` at most 192 KiB besides its fonts (416 KiB with them), the bundle at most 512 KiB. |
 
 Write it so it can't hurt the screen:
 
@@ -161,7 +163,8 @@ Write it so it can't hurt the screen:
 ## overlay.json
 
 What the app draws, and how: see [overlay-packs.md](overlay-packs.md). In short, at most 24 layers at the top and 128
-in all, 192 KiB of UTF-8; every layer can be shown only while an expression is true, and its numbers and colours can
+in all, 192 KiB of UTF-8 besides the pack's own fonts (level 4's `fonts`: 1-4 TrueType fonts, 96 KiB each and
+160 KiB together); every layer can be shown only while an expression is true, and its numbers and colours can
 be expressions of the pack's block (`ext.<field>`) and of what the app already knows (the speed, the lead, the
 status, the clock).
 
@@ -175,6 +178,7 @@ comma. [`datetime`](../examples/datetime) is one:
 ```json
 {
   "format": 1,
+  "level": 3,
   "id": "datetime",
   "standalone": true,
   "layers": [
@@ -201,12 +205,14 @@ python3 tools/check-pack.py examples/bluepath \
 
 It checks `overlay.json` as the app reads it: every layer one the app draws, every field in range, every expression
 and text template one the app can read (its functions with their number of arguments), every outline's path data,
-every picture a PNG the app can draw, groups no deeper than 4 and pins only on top-level groups. The app refuses a
+every picture a PNG the app can draw, every font of the pack's own a TrueType font the app can draw, groups no deeper than 4 and pins only on top-level groups. The app refuses a
 pack with anything wrong, whole; the checker lists every problem at once (`FAIL overlay.json: layers[2].size must be
-a number from 0.015 to 0.12`). A field a layer doesn't take (a typo, another layer's) is one of them, as in the app,
-and so is a `level` newer than the checker reads, or a field of a higher level than the pack says. It warns of what
-the app would read as null: a name that isn't one it gives (`car.speed`), an `ext.` field the pack's payload doesn't
-send, `item` or `index` outside a repeated group's copies.
+a number from 0.015 to 0.12`). A field a layer doesn't take (a typo, another layer's) is one of them, as in the app.
+A pack whose `level` isn't 3 or 4 ([Levels](overlay-packs.md#levels)) is refused for that alone: one below them (or
+without one) told `level 1: CommaView reads packs of level 3 and 4; give the pack "level": 4`, as the app and the
+catalog tell it, and one newer than the checker reads told so. It warns of what the app would read as null: a name that isn't one
+it gives (`car.speed`), an `ext.` field the pack's payload doesn't send, `item` or `index` outside a repeated group's
+copies, and `pin.x` or `pin.y` outside a group on the road.
 
 Then it loads the pack through the comma's own pack host ([`tools/commaview_pack_host.py`](../tools/commaview_pack_host.py),
 the same code the comma runs) against a stand-in UI state (engaged, 10 m/s, a radar lead 32.5 m ahead), runs 120
@@ -219,15 +225,16 @@ frames, and prints the pack's state, its last payload and the time a frame took:
 | `--module NAME` | A fork module the UI has loaded (imported if it can be, else an empty one). |
 | `--frames N` | How many frames to run (120). |
 | `--expect STATE` | The state the pack should end in: `active` (the default), `inactive`, or `disabled` for a pack that tests the limits. |
+| `--publish-check` | Checks the complete bundle locally and prints a submission checklist. Requires an active runtime pack or a standalone pack. |
 | `--bundle OUT.cvpack` | Writes the [bundle](#the-bundle-cvpack) once every check passes. |
 
 It can't run your fork's functions unless you point `PYTHONPATH` at your fork's checkout; the comma is the real
-test. A standalone pack is checked for its manifest and overlay (and preview) alone.
+test. A standalone pack is checked for its manifest and overlay (and previews) alone.
 
 ## The bundle (.cvpack)
 
 A pack travels as one file, a `.cvpack`: UTF-8 JSON of at most 512 KiB that holds the three files, and the
-[preview](#the-preview-previewpng) when the pack has one.
+[previews](#the-preview-previewpng) when the pack has them.
 
 ```json
 {
@@ -235,7 +242,8 @@ A pack travels as one file, a `.cvpack`: UTF-8 JSON of at most 512 KiB that hold
   "manifest": { "sdk": 1, "id": "bluepath", "name": "...", "version": "0.1.0", "...": "..." },
   "export": "<export.py's source, at most 256 KiB>",
   "overlay": { "id": "bluepath", "...": "..." },
-  "preview": "data:image/png;base64,<preview.png, optional>"
+  "preview": "data:image/png;base64,<preview.png, optional>",
+  "previews": { "comma4": "data:image/png;base64,<preview-comma4.png>", "...": "<optional, one for each design>" }
 }
 ```
 
@@ -246,9 +254,14 @@ A pack travels as one file, a `.cvpack`: UTF-8 JSON of at most 512 KiB that hold
 - Its **digest** is the lowercase hex SHA-256 of the file's exact bytes. The app sends it with the bundle, and
   my.commaview.com signs the id, version and digest of a pack it approved.
 
-`check-pack.py --bundle` writes the bundle only after every check passes, the folder's `preview.png` in it when there
-is one, and prints its size and SHA-256. The checker also takes a `.cvpack` in place of a folder: it checks the
-bundle's rules, unpacks it into a folder as the comma would and runs it.
+`check-pack.py --bundle` writes the bundle only after every check passes, the folder's `preview.png` and
+`preview-<design>.png` in it when it has them, and prints its size and SHA-256.
+The checker also takes a `.cvpack` in place of a folder. It restores the author's overlay filename
+(`manifest.overlay`, default `overlay.json`) and any previews for checking and repacking.
+
+With `--bundle`, `--publish-check` or a `.cvpack` input, the checker runs a runtime pack with just the files the
+comma installs from the bundle. These are `manifest.json`, `export.py` and `overlay.json`, whatever the overlay's
+source filename. Keep runtime code and data in `export.py`. Extra files and store previews won't be there.
 
 ### The preview (preview.png)
 
@@ -267,13 +280,23 @@ when it doesn't fit, `check-pack.py` says whether a smaller preview would do. Th
 a pack whose preview breaks a rule, with the same messages. The app installs and draws a pack whatever its preview,
 and the comma never reads it.
 
+A pack can also carry a preview for each design the app draws packs on (each its manifest's `designs` names, when it names any; the overlay's `screen` ids `comma3x`, `comma4`
+and `commaview`): `preview-<design>.png` beside `preview.png`, such as `preview-comma4.png`, each by the same rules.
+The store shows it for that design; `preview.png` stays the default, for any design without its own. A
+`preview-<name>.png` whose name is no design is refused. In the bundle they're the root member `"previews"`, an
+object of a design to its PNG as a data URI (`{ "comma4": "data:image/png;base64,…" }`); any other key is refused,
+and each problem names its design ("preview for comma4: preview.png is 4:3 …"). The whole bundle, every preview in
+it, stays at most 512 KiB: when it's over, the checker says which previews to make smaller, the largest first.
+
 ## Install a pack on your comma
 
 From the app (Settings › Overlay packs): install a reviewed pack from the catalog, or a `.cvpack` file. The app shows
 a file's `export.py` before it installs one nobody reviewed. It can update, turn off and remove a pack the same way.
 
-A pack nobody reviewed (your own, while you write it) runs only while your comma allows unreviewed packs: the app's
-Settings › Experimental tools › Overlay packs, per comma. It's off until you turn it on; turning it off stops the
+A pack nobody reviewed (your own, while you write it) runs only while your comma allows unreviewed packs. You turn
+that on on the comma itself, over SSH (`sudo touch /data/commaview/extensions/.allow-unreviewed`): the phone can't,
+since it would let anything holding the phone's token run code on your comma. It's off until you turn it on; the
+app's Settings › Experimental tools › Overlay packs shows it, per comma, and turning it off there stops the
 unreviewed packs installed.
 
 On the comma, each pack is a folder named for its `id` in `/data/commaview/extensions`. A pack loads only while the

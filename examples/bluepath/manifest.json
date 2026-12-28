@@ -2,7 +2,7 @@
   "sdk": 1,
   "id": "bluepath",
   "name": "Blue path and predicted stop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "CommaView (example pack)",
   "description": "The blue RainbowMode style and the PredictedStopMarker of TonyBinheWu/sunnypilot's hkg-enhanced, as an overlay pack.",
   "license": "MIT",

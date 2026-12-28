@@ -1,6 +1,6 @@
 {
  "format": 1,
- "level": 2,
+ "level": 3,
  "id": "bluepilot",
  "hide": [
   {
@@ -18,16 +18,43 @@
   {
    "part": "laneLines",
    "when": "screen == 'comma3x'"
+  },
+  {
+   "part": "roadEdges",
+   "when": "screen == 'comma3x'"
+  },
+  {
+   "part": "leads",
+   "when": "screen == 'comma3x' && ext.leadOverlay != null"
+  },
+  {
+   "part": "torqueBar",
+   "when": "screen == 'comma3x' && (ext.g3x.s != null || ext.arch.s != null)"
   }
  ],
  "inset": {
-  "left": 0.056,
+  "left": 0.057143,
   "when": "screen == 'comma3x' && ext.show.ball"
+ },
+ "style": [
+  {
+   "part": "wheel",
+   "tint": "#FF3C3C",
+   "when": "ext.brakeLights && screen == 'comma4'"
+  },
+  {
+   "part": "wheel",
+   "turn": "ext.animateWheel ? -car.steeringAngle : 0"
+  }
+ ],
+ "images": {
+  "radar": "data:image/png;base64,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",
+  "vision": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAP00lEQVR42u2d+W9cVxXHP/aM9yWOk9hJmr3Z2tIlbZOGtFBKaZGgQBdoVSEQgr+rlaoiKEggKKWFbkAX2tJCUkqzkTSx08VZbCe2x56MxzY/nO/VvAxO4nkzc9+zc7/S08xEmfF7957zPeee5V4ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICFj0aLhGnjGrKxN57z43ALNAMXLNlL1fssheAwLQCiwDunUti1ztEoJp4DxwQdeYLvd5LjBAetGmiezQZDcDTbraI5O/7CoCMBqZ9PLXHDCl/1cE8sCkrtxiZonFzgCNwHpgB3ADsAnoB5ZrcpvLKL/cDCzEBLhrEpgARoBPgSPAYeCghCQIgId7bZOmu2s1sE0CcGNEADrrdA9FMcUpYIOEb50E4rwEJCdhyQcTUFusAq7XRO/UpF8HdEUEwpmAxjrex3wm4AxwHDgKHBI7HBezBAGIiS5d3cAKYCOwtUwAWlN0vwPAf2USjgDHgC/ECmNiiJkgAAun+13AncBuaX6vtLxT9r09Zfd/UY5iTte4TMW/gQ+At2Q+gg9wGTRL43ul7Xs0+btF9WlHi66eyL/tlJ+yXGx1GDgnRsgFBrgU64DbgfuBm/V5uUxA8yJ1smc10Rc08QeBvwH/EDPMXssM0CAa75WW3Chtvx/YXmdHzucy1fky68Rkjul6ZCJGZC6K1xoDtGjSvyFbvw3ok0C0sTThlpHDmvwDwKvAfuBsEjeUSUAjerWGvhW4B3gA+LIcvW4sgrdU0ShHdqXGoDuiDE1SyIs+TYNvBugC7gPulpO3QQLRybWRlyhHTiZgCPgP8DbwopaPS4oB2mX/7gQeBL4G3KXJb10i9j7uymeZxmaFPhd0FbHcw9xSEIAdwA+Bx0X360V7acBcSlZDrRFneK38hLMSgkW5CmjRMm4jsE+2fhf+onfTWMh2Sq/5Ms2KZveaZJubpBTNuv9WOaRtHu67BctjuFzGBf3doxKEicXmA2wG9gLfA+6Qh9/lUdtOA4NYTP4EFqo9rSXXpIRhRgzQKGVo0eCvFC1vBrbIQd3s8d6nsPzCQeBP8g3218M5rDUDZKT11ymoc4+cvj6PTtU5OVVu4qMCcIarR+AaJQDrsOziFiwHsU2ma5UEuZ7ms03MuUIM5WocBvR802llgG7g68BXNPkb9BA+lnazwMfA81ikbVA0OhUxBdML1KKsKN+ZgE5N/C7guxLuHk/PNAp8DvwLeBN4QUyWKicwKwfmduCb8vJ3edAUROlfAB9pgF4E/i4BOC/bmY/Q/UIHviBTMSatG9D7bJnpaK2jaXDRUlfk0kSpMMU9UyoEYAXwMPAY8FXRlw8vvwh8CLwM/Fz28oRovh7LpxzwCZbzH5YArPX0rG0yTZukWJ9Qg0qkagWgCViDxfAfFu1vpP7Jm0nR4odYcsVdpxVJm6ujwF3AKoCcSXEOZJZSNK9eK7ZusUGLAkhj1TJBpgaa/xjwCBbZ6/NA+XNY4cVzwK808UdFi76qd+c0+INYBO8LjUVvnYXACYJLLnVWywSZKjX/Lk3+PlFhvcO5U5rsN+TsvavBn8J/6XZBAz8o0+Cqk3vqbBIaFLPo098ZroYJ4grAKuD7wKNYeHcVfqKKp4FfAL+THR4nHTX7E1h2Lw/cJDaoN8qZ4EQcJqh00pql+Xsjmr/aw+TP6OE+FO2/J6lPS8PGtFYKcwoarZJ2NnpkghGNUUVMUOnE9WHx/McU3VvhSfMngPeB1xUVO0d6u3UaNCbr8FPXUJVPkKlA89diiZxH9NrvafJnRK8vaZ1/TJ5+GlHUvWWw6GGvWKAhrUyw0AnsB56Q5t8eeTAfkbAJLA7+HFZBM5li7Z+lVN61VZPS6klRMhEm6JJPcL5aAWjG4vr75PDtlX3zlb8fk91/HXitRtTfKo2J9gt2UGooma3ib8zJHyjot11iqd2T6WmPxAmGF8IEVxOANcCT0vxdWuL4LN4YBJ4F/qjAT7Whz6w0ZLu89Zv1ulkTltWSsloTM63laVG/3+dxzLISvHUS7k+uxATZK2j+aqx0635pfrfHh5jRRJzAmioOVfFbTbr3Pg3KFiyr16dJb9bfGgI+k9ANYtG+UZmcODGCEzJZJ7CkWLsnU9Ag1tmj9wNipqH5BDt7BW//SayI40uiSJ/IY2ncj7EUbjWD0Su/5SHgNv6/c9h1BxcodfccktP5LhZ1jFuyPYxFCldjTSKdHsewFasu+pkE8FkJwxUFICvp2Y2ldffIofCNKXn7h4kX5myIsNidlKqPty3w+6sp5eHRKmSSygsyxrE+wU1YjsSnAESZYEb3UcCqi4qX8wF6pCnfkRD0kky93Dks3Pu+6LhSm+xC1fuAn2Lp6TUsPFTtAl5rNWg52dFKCzFceVkvtn9BTwJjmREbdOv9CSnYJQzgOlhuBO6Vze8nuWrdvJyXgZgOWa803/kvy2I4Un0yfSO6h3NigkpWCAV95yTJ7RfQoJXbHj3HEawtbQyYzUbsxW0asN2S/gzJIa9B+zyG1jWKch/FytGqod02OcJzWH3eFxXeT0HO1yDJbhiRkULfgRXsZLCqqVxWDtF60aXL5yfddz8pDzwfQ3OXY/H4WyXI1cDVB+7Ubx4TExQqCAzl9SxTCY5ng2ID6yXQUxLmwazWwLdQKttOQ19eLqbn3YH1IOyoscPVrt88SamiuBIUYy4na402Mf2cVlnZrDT/pgSdlPJIWqEKAWgVg22qsSC3aim1MWZMooiFtC/KKUyqEaVR/tBOt8LLylau9LxEuVIAaJz47dLOe19DbSuRmyk1bTTHFAD3XD0k3wfZKXN/Q1aefyvp2IRhTlpSIF4TREYPV+tq5Ayljaji/G400JSGRFazGG3VtdqUGRDxmg9SylglzQLOW4271duMbO04td2Ra4bS5k9xfreRUr9hGhpRC1qaDmeB38oJXJcCP8DltLti2smCljeVrtcX8rundRViKloXfhplFoIJbNeyQ1msi2ZCS0EXMmxMmAE6YgpAHosenqzxujsvjRmIGdBxKdqkW+JdwcphBYI+ymKx4SLwiv7THvxn/+Zbz8cRgBwW6txAbdupJ/W7R2Ku513ALWlMYSnq17Aqq8GsHuiUmKBNS50tCdurdkp761WyIihiKdjjWCVRL9U1q8xiuYDD+s1KN2xwtn85yQbYXHzlFFZU+7beT2YiTs6otGY1Vu3blaApuKCAy9kYjtecBMG1gW8lfmh7Eus8+jOWmTxf4fdbNJ67sJ7JlQnGV4aw+oZfSzlywFymbP09ocFqiQSHkmCBHFadcw4rCKk0I1iIBJNWRuIc2QqY5BxWzPEi8I58gOkYTLYdy0z6aimfTyHOaPJfx9Lsoy4eUU6N01gGbgwLe/Yn5LhMawJHsbRwLsZDT+n7QxLsfhbesTOC7d/3Bw2ay6FXGsTpobTl7Y6EfKuLsvvP6JlGoiY1M4/Nm9DVRamCts2zOXADPS4tHI5Je2P67qS0f1rPNsmlG0dMSFjOSgHeF+2/jZWE5YkXwVuDJdnu1Ptmz2M4HHH6XsLqHGfLvdP5cAb4pWjvJ/gvCm3F0q9DcuKOVjEII1rynCReUWg1W7iuwGoqdyTgBOaxIN9T8mOGLrc8uVKkaFaDBZZfX4GfRIaL6W+W9gzLFMSpDprW94elzcclCFEByCt45ASg2o0XXD/FbXqGrgQ0/2Np/hvMUwx6ORMwnxSdFDX2a9B8SrIr8MhQ2gOg2kDIlBy8TyUMRyQYg/r3WnQeuX0THpL2t3vW/APS/Oel+bEbQ1xX7iilXEGnR5/AraHdphCOkquZINe/5/baGder2/Gjmt9u1DjdgDXR7o0IsI8on7P5r2KbSQ1cbQm90Bu7qB87KxZYhb92pyYN7HhEewukE61Y6fnd2Ja4Gyj1HviI8u0HntbqZYgaNoc6j9oxQVNkdVBv6W6MCMF0xEansUG0H6uqvk/2v8PD5M9KKQ5Elq4DLDB4VunkFShtuBhlgno/ZFZ2tQULy35GQgcsXAU3AD/G+hCWeTKTkxHNf2Ghmh9XAOZjgk4PTNCov9ESWddPkp4Kmw4s5HwvtpHkeg+T7zR/fyU2v1oBKF8mnhELrPBEd67jZ5n+dt13065A85+Q1+8Sab40/ymse3oIj5tEubzyiJgg64kJmiJmx+3EkaGUy/DJBp0SxpuxRM+3FSupd/5kPs0fJGYFVLWTNY2lFU+LBVZ6CHo0aJC3YQWtbpn4uUc2yGjiHwB+BHxLAZ8OD9Q/ie0b/LQ0/zQJbhTpmGCU0lYo7vy85jozQY9sbas+z+l+ZqnfSRttWMPoLdL6++Twrab+9RMXRfMHsAhfVZpfKwGI+gSf6WqUhvZ58Alco8MmLOa+ltIZffWIFWzD9kd8HOuj3InlSHys8z/DklNuT+TT1KDwtVZx/aIoeEL22e2T42O7eFdsuUHmIC92qNd28Q+S7Hbxb1LD7eJrLbnzHRjxEOHAiLiYAP6CJXTeog4HRtQ6szejG3Tn4+blGPk6MsZ177j+wKVwZMyr1PHImHo+UPmhUT8gHBq1UBwGfiO6r+uhUfXM7TuvdUi026PXrfhpRm3SdbVlaVqOjbuIFZ2ewur3Xgb+SZ1PGffVpTJBqRhjVtrWn5KBT8sJ6p/Lzj8D/F5jVa+TT7wLwLSke4hS2XZRwtAgJroWG1Vz8kuOYjug/xVr0DmJp8imb+lvlF+wUr7BLuz08NtIrmY+KUzLyXsF2wzziIShpl5+Whggam+nsIzep5T2/I/uCdDE0j1B3HUuncJ26npbXv47WM3jBB5PDk/a/rnNjXspnZm7G4uwbV+iJuEsVqH7rhy8U1hCLe6OKIuOAeajwTE5QC7P71jC1f5lSUdLdRy4Pouz0vD3sEaTt7BS9REtT2eT1MK0oFlLtl75B66jZreCMovVyfsIazR5U+t7FyTLpeEGsykarAKl+n13ANKoruslGB2KH7TjpxSt0nX8FKWdRMYjtv4Daf1o2iS0IcXa45I83VhCaSMWRLoRy8LtIPkNLaMYUKzjoDz6Y1izyYQ0/jy13bZmyQtAOVaJCaICcJ2ExOUAXBdwPR3Iouy2q0vMYXH741rPH5IAHE/Sti9FAchiMfmOyLUay9LtkGBswiKMnXWc/FFR+xHZ9ENa0p6XtuckGPnFMKiLSQDmQ6PMwg6sMNMJQPmhENErU/beHRhRjFwzZZ/dVq8T8tw/jQjAQWpwiHMQgPhwR7ZGTYALJrVTOhgq+uoud4zLtDR7TJNZ/prj0uxhuQmYCQKQbgFxk38lATivyXYTPxb5PLdUB+daEICGy9D/Qk3ADAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAWnG/wCA1KSpft7AEwAAAABJRU5ErkJggg=="
  },
  "layers": [
   {
    "type": "backdrop",
-   "when": "ext.hideCamera",
+   "when": "ext.hideCamera && screen != 'commaview'",
    "fill": "#000000"
   },
   {
@@ -38,7 +65,8 @@
    "from": "-(ext.hideCamera ? 0.09 : 0.05) * lane.0.prob",
    "to": "(ext.hideCamera ? 0.09 : 0.05) * lane.0.prob",
    "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : '#FFFFFF'",
-   "opacity": "clamp(lane.0.prob * 0.8, 0.3, 0.8) * 0.4"
+   "opacity": "clamp(lane.0.prob * 0.8, 0.3, 0.8) * 0.4",
+   "underPath": true
   },
   {
    "type": "ribbon",
@@ -48,7 +76,8 @@
    "from": "-(ext.hideCamera ? 0.075 : 0.05) * lane.1.prob",
    "to": "(ext.hideCamera ? 0.075 : 0.05) * lane.1.prob",
    "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : ext.laneWhite ? '#FFFFFF' : status == 'engaged' ? mixColor('#000000', '#00FF50', (0.4 + 0.6 * lane.1.prob)) : status == 'override' ? mixColor('#000000', '#919B95', (0.4 + 0.6 * lane.1.prob)) : '#000000'",
-   "opacity": "clamp(lane.1.prob * 0.8, 0.3, 0.8)"
+   "opacity": "clamp(lane.1.prob * 0.8, 0.3, 0.8)",
+   "underPath": true
   },
   {
    "type": "ribbon",
@@ -58,7 +87,8 @@
    "from": "-(ext.hideCamera ? 0.075 : 0.05) * lane.2.prob",
    "to": "(ext.hideCamera ? 0.075 : 0.05) * lane.2.prob",
    "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : ext.laneWhite ? '#FFFFFF' : status == 'engaged' ? mixColor('#000000', '#00FF50', (0.4 + 0.6 * lane.2.prob)) : status == 'override' ? mixColor('#000000', '#919B95', (0.4 + 0.6 * lane.2.prob)) : '#000000'",
-   "opacity": "clamp(lane.2.prob * 0.8, 0.3, 0.8)"
+   "opacity": "clamp(lane.2.prob * 0.8, 0.3, 0.8)",
+   "underPath": true
   },
   {
    "type": "ribbon",
@@ -68,729 +98,482 @@
    "from": "-(ext.hideCamera ? 0.09 : 0.05) * lane.3.prob",
    "to": "(ext.hideCamera ? 0.09 : 0.05) * lane.3.prob",
    "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : '#FFFFFF'",
-   "opacity": "clamp(lane.3.prob * 0.8, 0.3, 0.8) * 0.4"
+   "opacity": "clamp(lane.3.prob * 0.8, 0.3, 0.8) * 0.4",
+   "underPath": true
   },
   {
-   "type": "group",
-   "when": "screen == 'comma3x' && ext.show.ball",
-   "x": 0.007,
-   "y": 0,
-   "width": 0.056,
-   "height": 1,
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       1,
-       0
-      ],
-      "stops": [
-       [
-        0,
-        "#14141478"
-       ],
-       [
-        1,
-        "#14141400"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "rect",
-     "when": "status == 'lat_only'",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       1,
-       0
-      ],
-      "stops": [
-       [
-        0,
-        "#00C8C800"
-       ],
-       [
-        0.33,
-        "#00C8C896"
-       ],
-       [
-        0.67,
-        "#00C8C896"
-       ],
-       [
-        1,
-        "#00C8C800"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "rect",
-     "when": "status == 'long_only'",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       1,
-       0
-      ],
-      "stops": [
-       [
-        0,
-        "#961CA800"
-       ],
-       [
-        0.33,
-        "#961CA896"
-       ],
-       [
-        0.67,
-        "#961CA896"
-       ],
-       [
-        1,
-        "#961CA800"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "circle",
-     "cx": 0.5,
-     "cy": "1 - clamp((ext.confidence + 0.5) / 1.5, 0, 1) + 0.046",
-     "r": "0.046",
-     "fill": {
-      "linear": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "stops": [
-       [
-        0,
-        "=status == 'disengaged' || status == 'unknown' ? '#323232' : status == 'override' ? '#FFFFFF' : ext.confidence > 0.5 ? '#00FFCC' : ext.confidence > 0.2 ? '#FFC800' : '#FF0015'"
-       ],
-       [
-        1,
-        "=status == 'disengaged' || status == 'unknown' ? '#0D0D0D' : status == 'override' ? '#525252' : ext.confidence > 0.5 ? '#00FF26' : ext.confidence > 0.2 ? '#FF7300' : '#FF0059'"
-       ]
-      ]
-     }
-    }
-   ],
-   "aspect": 0.11,
-   "anchor": "topLeft"
+   "type": "ribbon",
+   "along": "laneLine",
+   "index": 0,
+   "when": "screen == 'comma3x' && lane.0.prob >= 0.4",
+   "from": "-(ext.hideCamera ? 0.09 : 0.05) * lane.0.prob",
+   "to": "(ext.hideCamera ? 0.09 : 0.05) * lane.0.prob",
+   "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : '#FFFFFF'",
+   "opacity": "clamp(lane.0.prob * 0.8, 0.3, 0.8) * 0.4 * 0.12",
+   "underPath": true,
+   "outset": 0.01176
   },
   {
-   "type": "group",
-   "when": "screen == 'comma4'",
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": "#000000"
-    },
-    {
-     "type": "rect",
-     "when": "status == 'lat_only'",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       1,
-       0
-      ],
-      "stops": [
-       [
-        0,
-        "#00C8C800"
-       ],
-       [
-        0.33,
-        "#00C8C896"
-       ],
-       [
-        0.67,
-        "#00C8C896"
-       ],
-       [
-        1,
-        "#00C8C800"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "rect",
-     "when": "status == 'long_only'",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       1,
-       0
-      ],
-      "stops": [
-       [
-        0,
-        "#961CA800"
-       ],
-       [
-        0.33,
-        "#961CA896"
-       ],
-       [
-        0.67,
-        "#961CA896"
-       ],
-       [
-        1,
-        "#961CA800"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "circle",
-     "cx": 0.5,
-     "cy": "1 - clamp((ext.confidence + 0.5) / 1.5, 0, 1) + 0.1",
-     "r": "0.1",
-     "fill": {
-      "linear": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "stops": [
-       [
-        0,
-        "=status == 'disengaged' || status == 'unknown' ? '#323232' : status == 'override' ? '#FFFFFF' : ext.confidence > 0.5 ? '#00FFCC' : ext.confidence > 0.2 ? '#FFC800' : '#FF0015'"
-       ],
-       [
-        1,
-        "=status == 'disengaged' || status == 'unknown' ? '#0D0D0D' : status == 'override' ? '#525252' : ext.confidence > 0.5 ? '#00FF26' : ext.confidence > 0.2 ? '#FF7300' : '#FF0059'"
-       ]
-      ]
-     }
-    }
-   ],
-   "pin": {
-    "hud": "confidenceBall"
-   }
+   "type": "ribbon",
+   "along": "laneLine",
+   "index": 1,
+   "when": "screen == 'comma3x' && lane.1.prob >= 0.4",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05) * lane.1.prob",
+   "to": "(ext.hideCamera ? 0.075 : 0.05) * lane.1.prob",
+   "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : ext.laneWhite ? '#FFFFFF' : status == 'engaged' ? mixColor('#000000', '#00FF50', (0.4 + 0.6 * lane.1.prob)) : status == 'override' ? mixColor('#000000', '#919B95', (0.4 + 0.6 * lane.1.prob)) : '#000000'",
+   "opacity": "clamp(lane.1.prob * 0.8, 0.3, 0.8) * 0.12",
+   "underPath": true,
+   "outset": 0.01176
   },
   {
-   "type": "edgeGlow",
-   "when": "ext.show.blindspot",
+   "type": "ribbon",
+   "along": "laneLine",
+   "index": 2,
+   "when": "screen == 'comma3x' && lane.2.prob >= 0.4",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05) * lane.2.prob",
+   "to": "(ext.hideCamera ? 0.075 : 0.05) * lane.2.prob",
+   "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : ext.laneWhite ? '#FFFFFF' : status == 'engaged' ? mixColor('#000000', '#00FF50', (0.4 + 0.6 * lane.2.prob)) : status == 'override' ? mixColor('#000000', '#919B95', (0.4 + 0.6 * lane.2.prob)) : '#000000'",
+   "opacity": "clamp(lane.2.prob * 0.8, 0.3, 0.8) * 0.12",
+   "underPath": true,
+   "outset": 0.01176
+  },
+  {
+   "type": "ribbon",
+   "along": "laneLine",
+   "index": 3,
+   "when": "screen == 'comma3x' && lane.3.prob >= 0.4",
+   "from": "-(ext.hideCamera ? 0.09 : 0.05) * lane.3.prob",
+   "to": "(ext.hideCamera ? 0.09 : 0.05) * lane.3.prob",
+   "color": "=ext.hideCamera && status != 'engaged' ? '#B9CDE1' : status == 'disengaged' ? '#000000' : '#FFFFFF'",
+   "opacity": "clamp(lane.3.prob * 0.8, 0.3, 0.8) * 0.4 * 0.12",
+   "underPath": true,
+   "outset": 0.01176
+  },
+  {
+   "type": "ribbon",
+   "along": "roadEdge",
+   "index": 0,
+   "when": "screen == 'comma3x'",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05)",
+   "to": "ext.hideCamera ? 0.075 : 0.05",
    "color": "#FF0000",
-   "sides": [
-    "left"
-   ],
-   "reach": "screen == 'comma4' ? 0.5 : 0.23",
-   "opacity": "smooth(blindspot.left ? 1 : 0, 150) * 0.75 * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))"
+   "opacity": "clamp(1 - edge.0.std, 0, 1) * 0.6",
+   "underPath": true
   },
   {
-   "type": "edgeGlow",
-   "when": "ext.show.blindspot",
+   "type": "ribbon",
+   "along": "roadEdge",
+   "index": 1,
+   "when": "screen == 'comma3x'",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05)",
+   "to": "ext.hideCamera ? 0.075 : 0.05",
    "color": "#FF0000",
-   "sides": [
-    "right"
-   ],
-   "reach": "screen == 'comma4' ? 0.5 : 0.23",
-   "opacity": "smooth(blindspot.right ? 1 : 0, 150) * 0.75 * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))"
+   "opacity": "clamp(1 - edge.1.std, 0, 1) * 0.6",
+   "underPath": true
+  },
+  {
+   "type": "ribbon",
+   "along": "roadEdge",
+   "index": 0,
+   "when": "screen == 'comma3x'",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05)",
+   "to": "ext.hideCamera ? 0.075 : 0.05",
+   "color": "#FF0000",
+   "opacity": "clamp(1 - edge.0.std, 0, 1) >= 0.3 ? clamp(1 - edge.0.std, 0, 1) * 0.08 : 0",
+   "underPath": true,
+   "outset": 0.01765
+  },
+  {
+   "type": "ribbon",
+   "along": "roadEdge",
+   "index": 1,
+   "when": "screen == 'comma3x'",
+   "from": "-(ext.hideCamera ? 0.075 : 0.05)",
+   "to": "ext.hideCamera ? 0.075 : 0.05",
+   "color": "#FF0000",
+   "opacity": "clamp(1 - edge.1.std, 0, 1) >= 0.3 ? clamp(1 - edge.1.std, 0, 1) * 0.08 : 0",
+   "underPath": true,
+   "outset": 0.01765
+  },
+  {
+   "type": "pathLine",
+   "when": "screen == 'comma3x'",
+   "distance": "min(clamp(path.length, 10, 100), lead.present ? max(0, 2 * lead.distance - min(0.7 * lead.distance, 10)) : 250)",
+   "halfWidthMeters": 0.9,
+   "thickness": 0.00392,
+   "color": "=status == 'disengaged' ? '#000000' : ext.laneWhite ? '#FFFFFF' : status == 'engaged' ? '#00FF50' : status == 'override' ? '#919B95' : '#000000'"
   },
   {
    "type": "group",
-   "when": "screen == 'comma3x' && ext.battery != null",
-   "x": "0.13 + (ext.show.ball ? 0.056 : 0)",
-   "y": 0.82,
-   "width": 0.11,
-   "height": 0.13,
-   "aspect": 1.8,
-   "anchor": "topLeft",
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0.05,
-     "width": 0.45,
-     "height": 0.45,
-     "radius": 0.08,
-     "fill": "#282828DC",
-     "stroke": "#C8C8C8",
-     "strokeWidth": 0.03
-    },
-    {
-     "type": "rect",
-     "x": 0.45,
-     "y": 0.18,
-     "width": 0.04,
-     "height": 0.19,
-     "fill": "#C8C8C8"
-    },
-    {
-     "type": "rect",
-     "x": 0.02,
-     "y": 0.09,
-     "width": "0.41 * ext.battery.soc / 100",
-     "height": 0.37,
-     "radius": 0.05,
-     "fill": "=ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864'"
-    },
-    {
-     "type": "text",
-     "text": "{ext.battery.socText}",
-     "x": 0.55,
-     "y": 0.28,
-     "anchor": "topLeft",
-     "size": 0.3,
-     "weight": "bold",
-     "color": "#FFFFFF",
-     "outline": "#00000096"
-    },
-    {
-     "type": "text",
-     "text": "{ext.battery.voltsText}",
-     "x": 0,
-     "y": 0.62,
-     "anchor": "topLeft",
-     "size": 0.3,
-     "weight": "medium",
-     "color": "#FFFFFF",
-     "outline": "#00000096"
-    },
-    {
-     "type": "text",
-     "text": "{ext.battery.ampsText}",
-     "x": 0.55,
-     "y": 0.62,
-     "anchor": "topLeft",
-     "size": 0.3,
-     "weight": "medium",
-     "color": "=ext.battery.amps > 0 ? '#64FF64' : ext.battery.amps < 0 ? '#FF6464' : '#FFFFFF'",
-     "outline": "#00000096"
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "ext.flow != null && screen == 'comma3x'",
-   "x": 0.34,
-   "y": 0.856,
-   "width": 0.32,
-   "height": 0.116,
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "radius": 0.15,
-     "fill": "#14141464",
-     "stroke": "=ext.flow.value < 0 ? '#00FF7FB4' : ext.flow.ev ? '#1E90FFB4' : ext.flow.hybrid ? '#6495EDB4' : '#4682B4A0'",
-     "strokeWidth": 0.02
-    },
-    {
-     "type": "rect",
-     "x": 0.03,
-     "y": 0.1,
-     "width": 0.94,
-     "height": 0.32,
-     "radius": 0.1,
-     "fill": "#34495EC8",
-     "stroke": "#BDC3C778",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "rect",
-     "x": "0.5 - 0.47 * abs(ext.flow.value)",
-     "y": 0.1,
-     "width": "0.94 * abs(ext.flow.value)",
-     "height": 0.32,
-     "radius": 0.1,
-     "fill": "=ext.flow.value < 0 ? '#00DC50' : ext.flow.ev ? '#1E90FF' : mixColor('#C8C8C8', '#FF8C00', clamp((abs(ext.flow.value) - 0.33) / 0.67, 0, 1))"
-    },
-    {
-     "type": "rect",
-     "x": 0.03,
-     "y": 0.1,
-     "width": 0.94,
-     "height": 0.16,
-     "radius": 0.1,
-     "fill": "#FFFFFF1E"
-    },
-    {
-     "type": "line",
-     "x1": 0.5,
-     "y1": 0.08,
-     "x2": 0.5,
-     "y2": 0.44,
-     "stroke": "#ECF0F1B4",
-     "strokeWidth": 0.02
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.3825,
-     "y1": 0.34,
-     "x2": 0.3825,
-     "y2": 0.42,
-     "stroke": "#C8C8C896",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.6175,
-     "y1": 0.34,
-     "x2": 0.6175,
-     "y2": 0.42,
-     "stroke": "#C8C8C896",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.265,
-     "y1": 0.3,
-     "x2": 0.265,
-     "y2": 0.42,
-     "stroke": "#ECF0F1C8",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.735,
-     "y1": 0.3,
-     "x2": 0.735,
-     "y2": 0.42,
-     "stroke": "#ECF0F1C8",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.1475,
-     "y1": 0.34,
-     "x2": 0.1475,
-     "y2": 0.42,
-     "stroke": "#C8C8C896",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "!ext.flow.ev",
-     "x1": 0.8525,
-     "y1": 0.34,
-     "x2": 0.8525,
-     "y2": 0.42,
-     "stroke": "#C8C8C896",
-     "strokeWidth": 0.012
-    },
-    {
-     "type": "line",
-     "when": "ext.flow.ev && ext.flow.threshold > 0",
-     "x1": "0.5 - 0.47 * ext.flow.threshold",
-     "y1": 0.04,
-     "x2": "0.5 - 0.47 * ext.flow.threshold",
-     "y2": 0.48,
-     "stroke": "=abs(ext.flow.value) > ext.flow.threshold - 0.05 ? '#FF3C3CC8' : '#F39C12C8'",
-     "strokeWidth": "abs(ext.flow.value) > ext.flow.threshold - 0.05 ? 0.04 : 0.03"
-    },
-    {
-     "type": "line",
-     "when": "ext.flow.ev && ext.flow.threshold > 0",
-     "x1": "0.5 + 0.47 * ext.flow.threshold",
-     "y1": 0.04,
-     "x2": "0.5 + 0.47 * ext.flow.threshold",
-     "y2": 0.48,
-     "stroke": "=abs(ext.flow.value) > ext.flow.threshold - 0.05 ? '#FF3C3CC8' : '#F39C12C8'",
-     "strokeWidth": "abs(ext.flow.value) > ext.flow.threshold - 0.05 ? 0.04 : 0.03"
-    },
-    {
-     "type": "text",
-     "when": "ext.flow.text != ''",
-     "text": "{ext.flow.text}",
-     "x": 0.5,
-     "y": 0.72,
-     "anchor": "center",
-     "size": 0.24,
-     "maxWidth": 0.95,
-     "weight": "bold",
-     "color": "#ECF0F1DC"
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "ext.flow != null && screen == 'comma4' && !ext.flow.ring",
-   "x": 0,
-   "y": 0,
-   "width": 0.037,
-   "height": 1,
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0,
-     "width": 1,
-     "height": 1,
-     "fill": "#00000064"
-    },
-    {
-     "type": "rect",
-     "x": 0,
-     "y": "0.6 - 0.6 * max(ext.flow.value, 0)",
-     "width": 1,
-     "height": "0.6 * max(ext.flow.value, 0)",
-     "fill": "#6496FF"
-    },
-    {
-     "type": "rect",
-     "x": 0,
-     "y": 0.6,
-     "width": 1,
-     "height": "0.4 * max(-ext.flow.value, 0)",
-     "fill": "#64FF64"
-    },
-    {
-     "type": "line",
-     "x1": 0,
-     "y1": 0.6,
-     "x2": 1,
-     "y2": 0.6,
-     "stroke": "#FFFFFF",
-     "strokeWidth": 0.008
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "ext.flow != null && screen == 'comma4' && ext.flow.ring",
-   "aspect": 1,
-   "anchor": "center",
-   "layers": [
-    {
-     "type": "arc",
-     "when": "ext.flow.value < 0",
-     "cx": 0.5,
-     "cy": 0.5,
-     "r": 0.378,
-     "start": 90,
-     "sweep": "180 * min(-ext.flow.value, 1)",
-     "stroke": "#64FF64",
-     "strokeWidth": 0.244
-    },
-    {
-     "type": "arc",
-     "when": "ext.flow.value > 0",
-     "cx": 0.5,
-     "cy": 0.5,
-     "r": 0.378,
-     "start": 90,
-     "sweep": "-180 * min(ext.flow.value, 1)",
-     "stroke": "#6496FF",
-     "strokeWidth": 0.244
-    }
-   ],
-   "x": "hud.wheel.x - 0.4 * hud.wheel.width",
-   "y": "hud.wheel.y - 0.4 * hud.wheel.height - 0.5 * hud.wheel.height * smooth(status == 'disengaged' || blindspot.left || blindspot.right ? 1 : 0, 100)",
-   "width": "1.8 * hud.wheel.width",
-   "height": "1.8 * hud.wheel.height"
-  },
-  {
-   "type": "group",
-   "when": "ext.lateral != null && screen == 'comma3x'",
-   "aspect": 1,
-   "layers": [
-    {
-     "type": "circle",
-     "cx": 0.5,
-     "cy": 0.5,
-     "r": 0.2,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "stops": [
-       [
-        0,
-        "#FAFAFAC8"
-       ],
-       [
-        1,
-        "#C8C8C8C8"
-       ]
-      ]
-     }
-    },
-    {
-     "type": "text",
-     "text": "{ext.lateral}",
-     "x": 0.5,
-     "y": 0.5,
-     "anchor": "center",
-     "size": 0.4,
-     "weight": "bold",
-     "color": "=pick(ext.lateral, 'A', '#3264FFDC', 'C', '#FFA500DC', '#646464DC')",
-     "maxWidth": 0.37
-    }
-   ],
+   "when": "item.chevron ? screen == 'comma3x' && longControl : screen == 'comma3x' && item.radar != null",
+   "repeat": {
+    "over": "ext.leads",
+    "max": 2
+   },
    "pin": {
-    "hud": "wheel"
-   }
-  },
-  {
-   "type": "group",
-   "when": "ext.lateral != null && screen == 'comma4' && status != 'disengaged'",
-   "aspect": 1,
+    "car": [
+     "item.d",
+     "-item.y"
+    ]
+   },
+   "anchor": "top",
+   "x": "clamp(item.close ? max(2100, 1020 * view.aspect) / 2 - item.cx : pin.x * max(2100, 1020 * view.aspect) - item.k * (textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') - textWidth(item.texts.2, ext.leadGeo.em, 'semibold', 'inter')), (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + item.boxes) / 2 + item.lo, max(2100, 1020 * view.aspect) - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + item.boxes) / 2 - item.hi) / max(2100, 1020 * view.aspect) - pin.x",
+   "y": "item.chevron ? min(pin.y, 1 - (30 + 0.6 * item.sz) / max(1020, 2100 / view.aspect)) - pin.y : item.close ? 320 / max(1020, 2100 / view.aspect) - pin.y : min(pin.y, 1 - (30 + 0.6 * item.sz) / max(1020, 2100 / view.aspect)) - pin.y - ext.leadGeo.gap / max(1020, 2100 / view.aspect)",
+   "width": 1,
+   "height": "item.chevron ? 1 : (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh) / max(1020, 2100 / view.aspect)",
    "layers": [
     {
-     "type": "circle",
-     "cx": 0.5,
-     "cy": 0.5,
-     "r": 0.325,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "stops": [
-       [
-        0,
-        "#FAFAFAC8"
-       ],
-       [
-        1,
-        "#C8C8C8C8"
-       ]
-      ]
-     }
+     "type": "rect",
+     "when": "!item.chevron",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) - ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / max(2100, 1020 * view.aspect)",
+     "height": "(ext.leadGeo.bh + ext.leadGeo.bw) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "radius": "(0.1 * min((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad), ext.leadGeo.bh) + ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "fill": "=rgba(40, 40, 40, 0.862745 * ext.leadAlpha)",
+     "stroke": "=item.radar ? rgba(0, 100, 200, ext.leadAlpha) : rgba(201, 34, 49, ext.leadAlpha)",
+     "strokeWidth": "ext.leadGeo.bw / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)"
     },
     {
-     "type": "text",
-     "text": "{ext.lateral}",
-     "x": 0.5,
-     "y": 0.5,
-     "anchor": "center",
-     "size": 0.65,
-     "weight": "bold",
-     "color": "=pick(ext.lateral, 'A', '#3264FFDC', 'C', '#FFA500DC', '#646464DC')",
-     "maxWidth": 0.6
-    }
-   ],
-   "pin": {
-    "hud": "wheel"
-   }
-  },
-  {
-   "type": "group",
-   "when": "ext.lateral != null && screen != 'comma3x' && screen != 'comma4'",
-   "x": 0.905,
-   "y": 0.07,
-   "width": 0.08,
-   "height": 0.08,
-   "aspect": 1,
-   "layers": [
-    {
-     "type": "circle",
-     "cx": 0.5,
-     "cy": 0.5,
-     "r": 0.2,
-     "fill": {
-      "linear": [
-       0,
-       0,
-       0,
-       1
-      ],
-      "stops": [
-       [
-        0,
-        "#FAFAFAC8"
-       ],
-       [
-        1,
-        "#C8C8C8C8"
-       ]
-      ]
-     }
+     "type": "rect",
+     "when": "!item.chevron",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - ((textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) - ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "((textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / max(2100, 1020 * view.aspect)",
+     "height": "(ext.leadGeo.bh + ext.leadGeo.bw) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "radius": "(0.1 * min((textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad), ext.leadGeo.bh) + ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "fill": "=rgba(40, 40, 40, 0.862745 * ext.leadAlpha)",
+     "stroke": "=item.radar ? rgba(0, 100, 200, ext.leadAlpha) : rgba(201, 34, 49, ext.leadAlpha)",
+     "strokeWidth": "ext.leadGeo.bw / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)"
     },
     {
-     "type": "text",
-     "text": "{ext.lateral}",
-     "x": 0.5,
-     "y": 0.5,
-     "anchor": "center",
-     "size": 0.4,
-     "weight": "bold",
-     "color": "=pick(ext.lateral, 'A', '#3264FFDC', 'C', '#FFA500DC', '#646464DC')",
-     "maxWidth": 0.37
+     "type": "rect",
+     "when": "!item.chevron",
+     "x": "0.5 + ((textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - (textWidth(item.texts.2, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - ((textWidth(item.texts.2, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) - ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "((textWidth(item.texts.2, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.bw) / max(2100, 1020 * view.aspect)",
+     "height": "(ext.leadGeo.bh + ext.leadGeo.bw) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "radius": "(0.1 * min((textWidth(item.texts.2, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad), ext.leadGeo.bh) + ext.leadGeo.bw / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "fill": "=rgba(40, 40, 40, 0.862745 * ext.leadAlpha)",
+     "stroke": "=item.radar ? rgba(0, 100, 200, ext.leadAlpha) : rgba(201, 34, 49, ext.leadAlpha)",
+     "strokeWidth": "ext.leadGeo.bw / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)"
+    },
+    {
+     "type": "group",
+     "when": "!item.chevron",
+     "x": "0.5 + (-(textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 + ext.leadGeo.pad + 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) + ext.leadGeo.pad + 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "((textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) - 2 * ext.leadGeo.pad) / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.line / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{item.texts.0}",
+       "x": 0,
+       "y": 0,
+       "anchor": "topLeft",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(0, 0, 0, 0.784314 * ext.leadAlpha)"
+      },
+      {
+       "type": "text",
+       "text": "{item.texts.2}",
+       "x": 1,
+       "y": 0,
+       "anchor": "topRight",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(0, 0, 0, 0.784314 * ext.leadAlpha)"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "!item.chevron",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 + 2 - 500) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) + ext.leadGeo.pad + 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "1000 / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.line / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{item.texts.1}",
+       "x": 0.5,
+       "y": 0,
+       "anchor": "top",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(0, 0, 0, 0.784314 * ext.leadAlpha)"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "!item.chevron",
+     "x": "0.5 + (-(textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 + ext.leadGeo.pad) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) + ext.leadGeo.pad) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "((textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) - 2 * ext.leadGeo.pad) / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.line / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{item.texts.0}",
+       "x": 0,
+       "y": 0,
+       "anchor": "topLeft",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(255, 255, 255, ext.leadAlpha)"
+      },
+      {
+       "type": "text",
+       "text": "{item.texts.2}",
+       "x": 1,
+       "y": 0,
+       "anchor": "topRight",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(255, 255, 255, ext.leadAlpha)"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "!item.chevron",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - 500) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? 0 : ext.leadGeo.gap + ext.leadGeo.chevH) + ext.leadGeo.pad) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "1000 / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.line / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{item.texts.1}",
+       "x": 0.5,
+       "y": 0,
+       "anchor": "top",
+       "size": 0.826291,
+       "font": "inter",
+       "weight": "semibold",
+       "color": "=rgba(255, 255, 255, ext.leadAlpha)"
+      }
+     ]
+    },
+    {
+     "type": "polygon",
+     "when": "!item.chevron",
+     "points": [
+      [
+       "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2) / max(2100, 1020 * view.aspect) + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / (2 * max(2100, 1020 * view.aspect))",
+       "item.close ? 1 : 0"
+      ],
+      [
+       "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2) / max(2100, 1020 * view.aspect)",
+       "(item.close ? (ext.leadGeo.bh + ext.leadGeo.gap) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh) : ext.leadGeo.chevH / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh))"
+      ],
+      [
+       "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2) / max(2100, 1020 * view.aspect) + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / max(2100, 1020 * view.aspect)",
+       "(item.close ? (ext.leadGeo.bh + ext.leadGeo.gap) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh) : ext.leadGeo.chevH / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh))"
+      ]
+     ],
+     "fill": "=item.close && ext.leadGeo.icon == 0 ? '#00000000' : item.radar ? rgba(0, 100, 200, ext.leadAlpha) : rgba(201, 34, 49, ext.leadAlpha)",
+     "stroke": "=item.radar ? '#0086E9' : '#DACA25'",
+     "strokeWidth": "ext.leadGeo.bw / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)"
+    },
+    {
+     "type": "image",
+     "when": "!item.chevron && ext.leadGeo.icon > 0 && item.radar",
+     "image": "radar",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - ext.leadGeo.icon / 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? ext.leadGeo.bh + ext.leadGeo.gap + ext.leadGeo.chevH / 3 + ext.leadGeo.iconDy : 2 * ext.leadGeo.chevH / 3 - ext.leadGeo.iconDy) - ext.leadGeo.icon / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "ext.leadGeo.icon / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.icon / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "opacity": "ext.leadAlpha"
+    },
+    {
+     "type": "image",
+     "when": "!item.chevron && ext.leadGeo.icon > 0 && !item.radar",
+     "image": "vision",
+     "x": "0.5 + ((textWidth(item.texts.0, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) + ext.leadGeo.sp + (textWidth(item.texts.1, ext.leadGeo.em, 'semibold', 'inter') + 2 * ext.leadGeo.pad) / 2 - (textWidth(item.all, ext.leadGeo.em, 'semibold', 'inter') + 6 * ext.leadGeo.pad + 2 * ext.leadGeo.sp) / 2 - ext.leadGeo.icon / 2) / max(2100, 1020 * view.aspect)",
+     "y": "((item.close ? ext.leadGeo.bh + ext.leadGeo.gap + ext.leadGeo.chevH / 3 : 2 * ext.leadGeo.chevH / 3) - ext.leadGeo.icon / 2) / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "width": "ext.leadGeo.icon / max(2100, 1020 * view.aspect)",
+     "height": "ext.leadGeo.icon / (ext.leadGeo.gap + ext.leadGeo.chevH + ext.leadGeo.bh)",
+     "opacity": "ext.leadAlpha"
+    },
+    {
+     "type": "polygon",
+     "when": "item.chevron",
+     "points": [
+      [
+       "0.5 + 1.55 * item.sz / max(2100, 1020 * view.aspect)",
+       "1.1 * item.sz / max(1020, 2100 / view.aspect)"
+      ],
+      [
+       0.5,
+       "-0.1 * item.sz / max(1020, 2100 / view.aspect)"
+      ],
+      [
+       "0.5 - 1.55 * item.sz / max(2100, 1020 * view.aspect)",
+       "1.1 * item.sz / max(1020, 2100 / view.aspect)"
+      ]
+     ],
+     "fill": "=item.radar ? '#0086E9' : '#DACA25'"
+    },
+    {
+     "type": "polygon",
+     "when": "item.chevron",
+     "points": [
+      [
+       "0.5 + 1.25 * item.sz / max(2100, 1020 * view.aspect)",
+       "1 * item.sz / max(1020, 2100 / view.aspect)"
+      ],
+      [
+       0.5,
+       0
+      ],
+      [
+       "0.5 - 1.25 * item.sz / max(2100, 1020 * view.aspect)",
+       "1 * item.sz / max(1020, 2100 / view.aspect)"
+      ]
+     ],
+     "fill": "=item.radar ? rgba(0, 100, 200, item.fill) : rgba(201, 34, 49, item.fill)"
     }
    ]
   },
   {
    "type": "group",
-   "when": "ext.brakeLights && screen != 'comma3x' && screen != 'comma4'",
-   "x": 0.46,
-   "y": 0.405,
-   "width": 0.08,
-   "height": 0.045,
    "layers": [
     {
+     "type": "group",
+     "when": "screen == 'comma3x' && ext.show.ball",
+     "x": 0,
+     "y": 0,
+     "width": "120 / max(2100, 1020 * view.aspect)",
+     "height": 1,
+     "layers": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "width": 1,
+       "height": 1,
+       "fill": {
+        "linear": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stops": [
+         [
+          0,
+          "#14141478"
+         ],
+         [
+          1,
+          "#14141400"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "rect",
+       "when": "status == 'lat_only' || status == 'long_only'",
+       "x": 0.125,
+       "y": 0,
+       "width": 1.166667,
+       "height": 1,
+       "fill": {
+        "linear": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stops": [
+         [
+          0,
+          "=status == 'lat_only' ? '#00C8C800' : '#961CA800'"
+         ],
+         [
+          0.25,
+          "=status == 'lat_only' ? '#00C8C896' : '#961CA896'"
+         ],
+         [
+          0.5,
+          "=status == 'lat_only' ? '#00C8C896' : '#961CA896'"
+         ],
+         [
+          1,
+          "=status == 'lat_only' ? '#00C8C800' : '#961CA800'"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "circle",
+       "cx": 0.583333,
+       "cy": "1 - clamp((ext.confidence + 0.5) / 1.5, 0, 1) + 50 / max(1020, 2100 / view.aspect)",
+       "r": "50 / max(1020, 2100 / view.aspect)",
+       "fill": {
+        "linear": [
+         0,
+         0,
+         0,
+         1
+        ],
+        "stops": [
+         [
+          0,
+          "=status == 'disengaged' || status == 'unknown' ? '#323232' : status == 'override' ? '#FFFFFF' : ext.confidence > 0.5 ? '#00FFCC' : ext.confidence > 0.2 ? '#FFC800' : '#FF0015'"
+         ],
+         [
+          1,
+          "=status == 'disengaged' || status == 'unknown' ? '#0D0D0D' : status == 'override' ? '#525252' : ext.confidence > 0.5 ? '#00FF26' : ext.confidence > 0.2 ? '#FF7300' : '#FF0059'"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
      "type": "rect",
+     "when": "ext.show.blindspot && screen == 'comma3x'",
      "x": 0,
      "y": 0,
      "width": 1,
      "height": 1,
-     "radius": 0.5,
-     "fill": "#FF3C3CDC"
-    },
-    {
-     "type": "text",
-     "text": "BRAKE",
-     "x": 0.5,
-     "y": 0.5,
-     "anchor": "center",
-     "size": 0.6,
-     "weight": "bold",
-     "color": "#FFFFFF"
+     "fill": {
+      "linear": [
+       0,
+       0,
+       1,
+       0
+      ],
+      "stops": [
+       [
+        0,
+        "=smooth(ext.show.blindspot ? (blindspot.left ? 1 : 0) : null, 173.8) > 0.01 ? rgba(255, 0, 0, floor(191.25 * smooth(ext.show.blindspot ? (blindspot.left ? 1 : 0) : null, 173.8) * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))) / 255) : '#FF000000'"
+       ],
+       [
+        "250 / max(2100, 1020 * view.aspect)",
+        "#FF000000"
+       ],
+       [
+        "1 - 250 / max(2100, 1020 * view.aspect)",
+        "#FF000000"
+       ],
+       [
+        1,
+        "=smooth(ext.show.blindspot ? (blindspot.right ? 1 : 0) : null, 173.8) > 0.01 ? rgba(255, 0, 0, floor(191.25 * smooth(ext.show.blindspot ? (blindspot.right ? 1 : 0) : null, 173.8) * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))) / 255) : '#FF000000'"
+       ]
+      ]
+     }
     }
    ]
   },
@@ -800,34 +583,54 @@
    "pin": {
     "hud": "speed"
    },
+   "x": "0.5 - 100 / max(2100, 1020 * view.aspect) / hud.speed.width",
+   "width": "200 / max(2100, 1020 * view.aspect) / hud.speed.width",
    "layers": [
     {
      "type": "text",
      "text": "{ext.clusterSpeed}",
      "x": 0.5,
-     "y": 0.62,
-     "anchor": "bottom",
-     "size": 0.62,
+     "y": 0,
+     "anchor": "top",
+     "size": 0.673812,
+     "font": "inter",
      "weight": "bold",
      "color": "#FF3C3C"
     },
     {
      "type": "text",
      "text": "{speedUnit}",
-     "x": 0.5,
-     "y": 0.66,
+     "x": 0.51,
+     "y": 0.702189,
      "anchor": "top",
-     "size": 0.22,
+     "size": 0.25268,
+     "font": "inter",
+     "weight": "medium",
+     "color": "#00000096"
+    },
+    {
+     "type": "text",
+     "text": "{speedUnit}",
+     "x": 0.5,
+     "y": 0.6942,
+     "anchor": "top",
+     "size": 0.25268,
+     "font": "inter",
+     "weight": "medium",
      "color": "#FFFFFFC8"
     }
    ]
   },
   {
    "type": "group",
-   "when": "ext.brakeLights && screen == 'comma4' && status != 'disengaged'",
+   "when": "ext.lateral != null && (screen == 'comma3x' || screen == 'comma4' && status != 'disengaged')",
    "pin": {
     "hud": "wheel"
    },
+   "x": "screen == 'comma4' ? -0.308421 : 0",
+   "y": "screen == 'comma4' ? -0.308421 : 0",
+   "width": "screen == 'comma4' ? 1.616842 : 1",
+   "height": "screen == 'comma4' ? 1.616842 : 1",
    "aspect": 1,
    "anchor": "center",
    "layers": [
@@ -835,237 +638,1059 @@
      "type": "circle",
      "cx": 0.5,
      "cy": 0.5,
-     "r": 0.46,
-     "stroke": "#FF3C3C",
-     "strokeWidth": 0.08
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "screen != 'comma4' && ext.lead != null && !ext.lead.close",
-   "pin": {
-    "lead": true
-   },
-   "anchor": "top",
-   "y": 0.01,
-   "width": 0.3,
-   "height": 0.1,
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0.0,
-     "y": 0.3,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
-    },
-    {
-     "type": "text",
-     "text": "{ext.lead.distance|0} {ext.distanceUnit}",
-     "x": 0.155,
-     "y": 0.65,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "rect",
-     "x": 0.345,
-     "y": 0.3,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
-    },
-    {
-     "type": "text",
-     "text": "{ext.lead.speed|0} {speedUnit}",
-     "x": 0.5,
-     "y": 0.65,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "rect",
-     "x": 0.69,
-     "y": 0.3,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
-    },
-    {
-     "type": "text",
-     "text": "{ext.lead.gapText}",
-     "x": 0.845,
-     "y": 0.65,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "polygon",
-     "points": [
-      [
-       0.5,
-       0.0
+     "r": 0.197917,
+     "fill": {
+      "linear": [
+       0,
+       0,
+       0,
+       1
       ],
-      [
-       0.4,
-       0.3
-      ],
-      [
-       0.6,
-       0.3
+      "stops": [
+       [
+        0,
+        "#FAFAFAC8"
+       ],
+       [
+        1,
+        "#C8C8C8C8"
+       ]
       ]
-     ],
-     "fill": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "stroke": "=ext.lead.radar ? '#0086E9' : '#DACA25'",
-     "strokeWidth": 0.03
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "screen != 'comma4' && ext.lead != null && ext.lead.close",
-   "x": 0.35,
-   "y": 0.29,
-   "width": 0.3,
-   "height": 0.1,
-   "layers": [
-    {
-     "type": "rect",
-     "x": 0.0,
-     "y": 0,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
+     }
     },
     {
      "type": "text",
-     "text": "{ext.lead.distance|0} {ext.distanceUnit}",
-     "x": 0.155,
-     "y": 0.35,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "rect",
-     "x": 0.345,
-     "y": 0,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
-    },
-    {
-     "type": "text",
-     "text": "{ext.lead.speed|0} {speedUnit}",
-     "x": 0.5,
-     "y": 0.35,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "rect",
-     "x": 0.69,
-     "y": 0,
-     "width": 0.31,
-     "height": 0.7,
-     "radius": 0.2,
-     "fill": "#282828DC",
-     "stroke": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "strokeWidth": 0.06
-    },
-    {
-     "type": "text",
-     "text": "{ext.lead.gapText}",
-     "x": 0.845,
-     "y": 0.35,
-     "anchor": "center",
-     "size": 0.36,
-     "maxWidth": 0.28,
-     "color": "#FFFFFF",
-     "outline": "#000000B4"
-    },
-    {
-     "type": "polygon",
-     "points": [
-      [
-       0.5,
-       1.0
-      ],
-      [
-       0.4,
-       0.7
-      ],
-      [
-       0.6,
-       0.7
-      ]
-     ],
-     "fill": "=ext.lead.radar ? '#0064C8' : '#C92231'",
-     "stroke": "=ext.lead.radar ? '#0086E9' : '#DACA25'",
-     "strokeWidth": 0.03
-    }
-   ]
-  },
-  {
-   "type": "group",
-   "when": "screen == 'comma4' && ext.complication != null",
-   "opacity": "ext.complication.alpha",
-   "x": 0.79,
-   "y": 0.5,
-   "width": 0.16,
-   "height": 0.34,
-   "layers": [
-    {
-     "type": "text",
-     "text": "{ext.complication.text}",
+     "text": "{ext.lateral}",
      "x": 0.5,
      "y": 0.5,
-     "anchor": "bottom",
-     "size": 0.42,
+     "anchor": "center",
+     "size": 0.379405,
+     "font": "inter",
      "weight": "bold",
-     "color": "=ext.complication.color",
-     "outline": "#000000B4"
+     "color": "=pick(ext.lateral, 'A', '#3264FFDC', 'C', '#FFA500DC', '#646464DC')"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "when": "screen == 'comma3x' && (ext.g3x.s != null || ext.arch.s != null)",
+   "slot": "overHud",
+   "x": -0.5,
+   "y": 0,
+   "width": 2,
+   "height": 2,
+   "layers": [
+    {
+     "type": "rect",
+     "when": "ext.g3x.s != null",
+     "x": "0.25 + ((ext.g3x.box.0.0 + ext.g3x.box.0.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.0.2 * max(2100, 1020 * view.aspect)) - ext.g3x.glow) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + (ext.g3x.box.1 - ext.g3x.glow - 1020) / (2 * max(1020, 2100 / view.aspect))",
+     "width": "((ext.g3x.box.2.0 + ext.g3x.box.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.2.2 * max(2100, 1020 * view.aspect)) + 2 * ext.g3x.glow) / (2 * max(2100, 1020 * view.aspect))",
+     "height": "(ext.g3x.box.3 + 2 * ext.g3x.glow) / (2 * max(1020, 2100 / view.aspect))",
+     "radius": "(0.15 * min((ext.g3x.box.2.0 + ext.g3x.box.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.2.2 * max(2100, 1020 * view.aspect)) + 2 * ext.g3x.glow, ext.g3x.box.3 + 2 * ext.g3x.glow)) / (2 * max(1020, 2100 / view.aspect))",
+     "fill": "#1414141E"
     },
     {
-     "type": "text",
-     "text": "{ext.complication.unit}",
-     "x": 0.5,
-     "y": 0.55,
-     "anchor": "top",
-     "size": 0.16,
-     "weight": "bold",
-     "color": "=ext.complication.color",
-     "outline": "#000000B4"
+     "type": "rect",
+     "when": "ext.g3x.s != null",
+     "x": "0.25 + ((ext.g3x.box.0.0 + ext.g3x.box.0.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.0.2 * max(2100, 1020 * view.aspect)) - (ext.g3x.border != null ? 1 : 0)) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + (ext.g3x.box.1 - (ext.g3x.border != null ? 1 : 0) - 1020) / (2 * max(1020, 2100 / view.aspect))",
+     "width": "((ext.g3x.box.2.0 + ext.g3x.box.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.2.2 * max(2100, 1020 * view.aspect)) + 2 * (ext.g3x.border != null ? 1 : 0)) / (2 * max(2100, 1020 * view.aspect))",
+     "height": "(ext.g3x.box.3 + 2 * (ext.g3x.border != null ? 1 : 0)) / (2 * max(1020, 2100 / view.aspect))",
+     "radius": "(0.15 * min((ext.g3x.box.2.0 + ext.g3x.box.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.box.2.2 * max(2100, 1020 * view.aspect)), ext.g3x.box.3) + (ext.g3x.border != null ? 1 : 0)) / (2 * max(1020, 2100 / view.aspect))",
+     "fill": "#14141464",
+     "stroke": "=ext.g3x.border",
+     "strokeWidth": "(2) / (2 * max(1020, 2100 / view.aspect))"
+    },
+    {
+     "type": "group",
+     "when": "smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8) >= 0.01 && ext.g3x.strip.1 != null",
+     "x": "0.25 + ((ext.g3x.strip.0.0 + ext.g3x.strip.0.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.0.2 * max(2100, 1020 * view.aspect))) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + (ext.g3x.strip.1 - 1020) / (2 * max(1020, 2100 / view.aspect))",
+     "width": "((ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect))) / (2 * max(2100, 1020 * view.aspect))",
+     "height": "(11) / (2 * max(1020, 2100 / view.aspect))",
+     "layers": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "width": 1,
+       "height": 1,
+       "radius": 0.5,
+       "fill": "=rgba(52, 73, 94, floor(140 * max(smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8), 0.4)) / 255)"
+      },
+      {
+       "type": "polygon",
+       "when": "abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) > 0.005",
+       "points": [
+        [
+         0.5,
+         0
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 1 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 0.5 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0.066987
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 0.133975 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0.25
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 0 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0.5
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 0.133975 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0.75
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 0.5 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         0.933013
+        ],
+        [
+         "0.5 + (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? -1 : 1) * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) / 2 - 1 * 5.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect)))",
+         1
+        ],
+        [
+         0.5,
+         1
+        ]
+       ],
+       "fill": "=mixColor(rgba(255, 255, 255, floor(255 * 0.35 * smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8)) / 255), rgba(255, 255 * (1 - max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3) * (1 - 0.7843136 * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3))), 255 * (1 - max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3))), (status == 'engaged' || status == 'lat_only' ? 1 : 0))"
+      },
+      {
+       "type": "rect",
+       "x": "0.5 - 0.75 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect))",
+       "y": 0.090909,
+       "width": "1.5 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect))",
+       "height": 0.818182,
+       "fill": "=rgba(200, 200, 200, floor(140 * smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8)) / 255)"
+      },
+      {
+       "type": "rect",
+       "x": "4 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect))",
+       "y": 0.954545,
+       "width": "1 - 8 / (ext.g3x.strip.2.0 + ext.g3x.strip.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.strip.2.2 * max(2100, 1020 * view.aspect))",
+       "height": 0.090909,
+       "fill": "=rgba(100, 100, 100, floor(80 * smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8)) / 255)"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "ext.g3x.bat.1 != null",
+     "x": "0.25 + ((ext.g3x.bat.0.0 + ext.g3x.bat.0.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.bat.0.2 * max(2100, 1020 * view.aspect))) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + (ext.g3x.bat.1 - 1020) / (2 * max(1020, 2100 / view.aspect))",
+     "width": "(140 * ext.g3x.s) / (2 * max(2100, 1020 * view.aspect))",
+     "height": "(ext.g3x.bh) / (2 * max(1020, 2100 / view.aspect))",
+     "layers": [
+      {
+       "type": "rect",
+       "x": "(15 * ext.g3x.s - max(1, 3 * ext.g3x.s) / 2) / (140 * ext.g3x.s)",
+       "y": "(15 * ext.g3x.s - max(1, 3 * ext.g3x.s) / 2) / ext.g3x.bh",
+       "width": "(90 * ext.g3x.s + max(1, 3 * ext.g3x.s)) / (140 * ext.g3x.s)",
+       "height": "(50 * ext.g3x.s + max(1, 3 * ext.g3x.s)) / ext.g3x.bh",
+       "radius": "(7.5 * ext.g3x.s + max(1, 3 * ext.g3x.s) / 2) / ext.g3x.bh",
+       "fill": "#282828DC",
+       "stroke": "#C8C8C8",
+       "strokeWidth": "max(1, 3 * ext.g3x.s) / ext.g3x.bh"
+      },
+      {
+       "type": "rect",
+       "when": "ext.g3x.fillW > 0",
+       "x": 0.107143,
+       "y": "15 * ext.g3x.s / ext.g3x.bh",
+       "width": "ext.g3x.fillW / (140 * ext.g3x.s)",
+       "height": "50 * ext.g3x.s / ext.g3x.bh",
+       "radius": "0.15 * min(ext.g3x.fillW, 50 * ext.g3x.s) / ext.g3x.bh",
+       "fill": "=ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864'"
+      },
+      {
+       "type": "rect",
+       "x": "(105 * ext.g3x.s - max(1, 3 * ext.g3x.s) / 2) / (140 * ext.g3x.s)",
+       "y": "(30 * ext.g3x.s - max(1, 3 * ext.g3x.s) / 2) / ext.g3x.bh",
+       "width": "(20 * ext.g3x.s + max(1, 3 * ext.g3x.s)) / (140 * ext.g3x.s)",
+       "height": "(20 * ext.g3x.s + max(1, 3 * ext.g3x.s)) / ext.g3x.bh",
+       "radius": "(5 * ext.g3x.s + max(1, 3 * ext.g3x.s) / 2) / ext.g3x.bh",
+       "fill": "#282828DC",
+       "stroke": "#C8C8C8",
+       "strokeWidth": "max(1, 3 * ext.g3x.s) / ext.g3x.bh"
+      },
+      {
+       "type": "text",
+       "text": "{ext.battery.socText}",
+       "x": 1,
+       "y": 0.062153,
+       "anchor": "topLeft",
+       "size": 0.218801,
+       "font": "inter",
+       "weight": "bold",
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "text": "{ext.battery.voltsText}",
+       "x": 0.107143,
+       "y": 0.355058,
+       "anchor": "topLeft",
+       "size": 0.246151,
+       "font": "inter",
+       "weight": "medium",
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "text": "{ext.battery.ampsText}",
+       "x": 0.107143,
+       "y": 0.670233,
+       "anchor": "topLeft",
+       "size": 0.246151,
+       "font": "inter",
+       "weight": "medium",
+       "color": "=ext.battery.amps > 0 ? '#64FF64' : ext.battery.amps < 0 ? '#FF6464' : '#FFFFFF'"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "ext.g3x.pf.1 != null",
+     "x": "0.25 + ((ext.g3x.pf.0.0 + ext.g3x.pf.0.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.0.2 * max(2100, 1020 * view.aspect))) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + (ext.g3x.pf.1 - 1020) / (2 * max(1020, 2100 / view.aspect))",
+     "width": "((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect))) / (2 * max(2100, 1020 * view.aspect))",
+     "height": "(ext.g3x.pf.3) / (2 * max(1020, 2100 / view.aspect))",
+     "layers": [
+      {
+       "type": "group",
+       "x": "8 / (ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect))",
+       "y": "8 / ext.g3x.pf.3",
+       "width": "1 - 16 / (ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect))",
+       "height": "ext.g3x.barH / ext.g3x.pf.3",
+       "layers": [
+        {
+         "type": "rect",
+         "x": "((ext.flow.ev && ext.flow.threshold > 0) ? 0.5 - ext.flow.threshold / 2 : 0) - 0.75 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "y": "-0.75 / ext.g3x.barH",
+         "width": "((ext.flow.ev && ext.flow.threshold > 0) ? ext.flow.threshold : 1) + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "height": "1 + 1.5 / ext.g3x.barH",
+         "radius": "(min(1, 28 / ext.g3x.barH) * min(((ext.flow.ev && ext.flow.threshold > 0) ? ext.flow.threshold : 1) * ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16), ext.g3x.barH) / 2 + 0.75) / ext.g3x.barH",
+         "fill": "#34495EC8",
+         "stroke": "#BDC3C778",
+         "strokeWidth": "1.5 / ext.g3x.barH"
+        },
+        {
+         "type": "rect",
+         "x": "((ext.flow.ev && ext.flow.threshold > 0) ? 0.5 - ext.flow.threshold / 2 : 0) + 2 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "y": "2 / ext.g3x.barH",
+         "width": "((ext.flow.ev && ext.flow.threshold > 0) ? ext.flow.threshold : 1) - 4 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "height": "1 - 4 / ext.g3x.barH",
+         "radius": "min(1, 26 / (ext.g3x.barH - 4)) * min(((ext.flow.ev && ext.flow.threshold > 0) ? ext.flow.threshold : 1) * ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16) - 4, ext.g3x.barH - 4) / 2 / ext.g3x.barH",
+         "fill": "#00000028"
+        },
+        {
+         "type": "rect",
+         "when": "abs(ext.flow.smooth) > 0.005",
+         "x": "0.5 - abs(ext.flow.smooth) / 2",
+         "y": 0,
+         "width": "abs(ext.flow.smooth)",
+         "height": 1,
+         "radius": "min(min(1, 28 / ext.g3x.barH) * ext.g3x.barH / 2, abs(ext.flow.smooth) * ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16) / 2) / ext.g3x.barH",
+         "fill": "=ext.flow.smooth < 0 ? '#00DC50' : ext.flow.ev ? '#1E90FF' : mixColor('#C8C8C8', '#FF8C00', clamp((abs(ext.flow.smooth) - 0.33) / 0.67, 0, 1))"
+        },
+        {
+         "type": "rect",
+         "when": "abs(ext.flow.smooth) > 0.005",
+         "x": "0.5 - abs(ext.flow.smooth) / 2",
+         "y": "2 / ext.g3x.barH",
+         "width": "abs(ext.flow.smooth)",
+         "height": "(floor(ext.g3x.barH / 2) - 2) / ext.g3x.barH",
+         "radius": "min(1, 28 / ext.g3x.barH) * min(abs(ext.flow.smooth) * ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16), floor(ext.g3x.barH / 2) - 2) / 2 / ext.g3x.barH",
+         "fill": "#FFFFFF1E"
+        },
+        {
+         "type": "rect",
+         "x": "0.5 - 1 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "y": "1 / ext.g3x.barH",
+         "width": "2 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+         "height": "1 - 2 / ext.g3x.barH",
+         "fill": "#ECF0F1B4"
+        },
+        {
+         "type": "path",
+         "when": "!ext.flow.ev && ext.g3x.size == 1",
+         "d": "M0.125 0 V0.117647 M0.125 0.882353 V1 M0.375 0 V0.117647 M0.375 0.882353 V1 M0.625 0 V0.117647 M0.625 0.882353 V1 M0.875 0 V0.117647 M0.875 0.882353 V1",
+         "stroke": "#C8C8C896",
+         "strokeWidth": 0.029412,
+         "cap": "butt"
+        },
+        {
+         "type": "path",
+         "when": "!ext.flow.ev && ext.g3x.size == 1",
+         "d": "M0.25 0 V0.235294 M0.25 0.764706 V1 M0.75 0 V0.235294 M0.75 0.764706 V1",
+         "stroke": "#ECF0F1C8",
+         "strokeWidth": 0.029412,
+         "cap": "butt"
+        },
+        {
+         "type": "path",
+         "when": "!ext.flow.ev && ext.g3x.size == 2",
+         "d": "M0.125 0 V0.083333 M0.125 0.916667 V1 M0.375 0 V0.083333 M0.375 0.916667 V1 M0.625 0 V0.083333 M0.625 0.916667 V1 M0.875 0 V0.083333 M0.875 0.916667 V1",
+         "stroke": "#C8C8C896",
+         "strokeWidth": 0.020833,
+         "cap": "butt"
+        },
+        {
+         "type": "path",
+         "when": "!ext.flow.ev && ext.g3x.size == 2",
+         "d": "M0.25 0 V0.166667 M0.25 0.833333 V1 M0.75 0 V0.166667 M0.75 0.833333 V1",
+         "stroke": "#ECF0F1C8",
+         "strokeWidth": 0.020833,
+         "cap": "butt"
+        },
+        {
+         "type": "polygon",
+         "when": "(ext.flow.ev && ext.flow.threshold > 0)",
+         "points": [
+          [
+           "0.5 - ext.flow.threshold / 2 + ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "-0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2",
+           "-0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2",
+           "1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "2.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "2.5 / ext.g3x.barH"
+          ]
+         ],
+         "fill": "=abs(ext.flow.smooth) / ext.flow.threshold < 0.8 ? '#F39C12C8' : rgba(243 - 43 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 156 - 156 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 18, (200 + 55 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1)) / 255)"
+        },
+        {
+         "type": "polygon",
+         "when": "(ext.flow.ev && ext.flow.threshold > 0)",
+         "points": [
+          [
+           "0.5 - ext.flow.threshold / 2 + ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 + 0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2",
+           "1 + 0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2",
+           "1 - 1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 2.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 - ext.flow.threshold / 2 + ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 2.5 / ext.g3x.barH"
+          ]
+         ],
+         "fill": "=abs(ext.flow.smooth) / ext.flow.threshold < 0.8 ? '#F39C12C8' : rgba(243 - 43 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 156 - 156 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 18, (200 + 55 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1)) / 255)"
+        },
+        {
+         "type": "polygon",
+         "when": "(ext.flow.ev && ext.flow.threshold > 0)",
+         "points": [
+          [
+           "0.5 + ext.flow.threshold / 2 - ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "-0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2",
+           "-0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2",
+           "1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "2.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "2.5 / ext.g3x.barH"
+          ]
+         ],
+         "fill": "=abs(ext.flow.smooth) / ext.flow.threshold < 0.8 ? '#F39C12C8' : rgba(243 - 43 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 156 - 156 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 18, (200 + 55 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1)) / 255)"
+        },
+        {
+         "type": "polygon",
+         "when": "(ext.flow.ev && ext.flow.threshold > 0)",
+         "points": [
+          [
+           "0.5 + ext.flow.threshold / 2 - ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 + 0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2",
+           "1 + 0.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2",
+           "1 - 1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 + 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - ext.flow.bracket.1 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - 1.5 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 2.5 / ext.g3x.barH"
+          ],
+          [
+           "0.5 + ext.flow.threshold / 2 - ext.flow.bracket.0 / ((ext.g3x.pf.2.0 + ext.g3x.pf.2.1 * (ext.g3x.socEm != null ? 155 * ext.g3x.s + textWidth(ext.battery.socText, ext.g3x.socEm, 'bold', 'inter') : 0) + ext.g3x.pf.2.2 * max(2100, 1020 * view.aspect)) - 16)",
+           "1 - 2.5 / ext.g3x.barH"
+          ]
+         ],
+         "fill": "=abs(ext.flow.smooth) / ext.flow.threshold < 0.8 ? '#F39C12C8' : rgba(243 - 43 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 156 - 156 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1), 18, (200 + 55 * min((abs(ext.flow.smooth) / ext.flow.threshold - 0.8) / 0.2, 1)) / 255)"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{ext.flow.text}",
+       "x": 0.5,
+       "y": 0.7,
+       "anchor": "center",
+       "size": 0.214703,
+       "font": "inter",
+       "weight": "bold",
+       "color": "#ECF0F1DC",
+       "when": "ext.flow.text != '' && ext.g3x.size == 1",
+       "maxWidth": 0.968
+      },
+      {
+       "type": "text",
+       "text": "{ext.flow.text}",
+       "x": 0.5,
+       "y": 0.7,
+       "anchor": "center",
+       "size": 0.1917,
+       "font": "inter",
+       "weight": "bold",
+       "color": "#ECF0F1DC",
+       "when": "ext.flow.text != '' && ext.g3x.size == 2",
+       "maxWidth": 0.973
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "ext.arch.s != null",
+     "x": "0.5 + (8 - 2000 * ext.arch.s) / (2 * max(2100, 1020 * view.aspect))",
+     "y": "0.5 + 1263 * ext.arch.s / (2 * max(1020, 2100 / view.aspect))",
+     "width": "4000 * ext.arch.s / (2 * max(2100, 1020 * view.aspect))",
+     "height": "4000 * ext.arch.s / (2 * max(1020, 2100 / view.aspect))",
+     "rotation": "ext.arch.rot",
+     "layers": [
+      {
+       "type": "arc",
+       "when": "smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8) >= 0.01 && ext.arch.strip",
+       "cx": 0.5,
+       "cy": 0.5,
+       "r": 0.867,
+       "start": "ext.arch.battery ? -101.25 : -97.5",
+       "sweep": "ext.arch.battery ? 18.75 : 15.0",
+       "stroke": "=rgba(52, 73, 94, floor(180 * max(smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8), 0.4)) / 255)",
+       "strokeWidth": 0.003
+      },
+      {
+       "type": "arc",
+       "when": "smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8) >= 0.01 && abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) > 0.005 && ext.arch.strip",
+       "cx": 0.5,
+       "cy": 0.5,
+       "r": 0.867,
+       "start": "ext.arch.battery ? -91.5 : -90",
+       "sweep": "smooth(steer.torque != null ? steer.torque : 0, 224.1) * (smooth(steer.torque != null ? steer.torque : 0, 224.1) < 0 ? (ext.arch.battery ? 9.75 : 7.5) : (ext.arch.battery ? 9 : 7.5))",
+       "stroke": "=mixColor(rgba(255, 255, 255, floor(255 * 0.35 * smooth(status != 'disengaged' && status != 'long_only' && status != 'unknown' ? 1 : 0, 173.8)) / 255), rgba(255, 255 * (1 - max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3) * (1 - 0.7843136 * max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3))), 255 * (1 - max(0, abs(smooth(steer.torque != null ? steer.torque : 0, 224.1)) * 4 - 3))), (status == 'engaged' || status == 'lat_only' ? 1 : 0))",
+       "strokeWidth": 0.003
+      },
+      {
+       "type": "arc",
+       "cx": 0.5,
+       "cy": 0.5,
+       "r": 0.847688,
+       "start": "(ext.arch.battery ? -101.25 : -97.5) - 0.118284 / ext.arch.s",
+       "sweep": "(ext.arch.battery ? 18.75 : 15.0) + 2 * 0.118284 / ext.arch.s",
+       "stroke": {
+        "linear": [
+         0.4201171,
+         0.0062023,
+         0.4493567,
+         0.0023528
+        ],
+        "stops": [
+         [
+          0,
+          "#141414C8"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "#141414C8"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "=ext.arch.battery ? '#141414F3' : '#141414C8'"
+         ],
+         [
+          "0.5 + 0.035 / ext.arch.s",
+          "=ext.arch.battery ? '#141414F3' : '#141414C8'"
+         ],
+         [
+          "0.5 + 0.035 / ext.arch.s",
+          "#141414C8"
+         ],
+         [
+          1,
+          "#141414C8"
+         ]
+        ]
+       },
+       "strokeWidth": 0.034625,
+       "cap": "butt"
+      },
+      {
+       "type": "path",
+       "when": "ext.arch.battery",
+       "d": "M0.3312469 -0.3483793 A0.865 0.865 0 0 1 0.3870948 -0.3575998 M0.3341732 -0.3336675 A0.85 0.85 0 0 1 0.3890527 -0.3427281",
+       "stroke": {
+        "linear": [
+         0.5542828,
+         0.4470521,
+         1.4118471,
+         0.1743534
+        ],
+        "stops": [
+         [
+          0,
+          "#C8C8C8"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "#C8C8C8"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "#3B3B3B"
+         ],
+         [
+          1,
+          "#3B3B3B"
+         ]
+        ]
+       },
+       "strokeWidth": 0.0005,
+       "cap": "butt"
+      },
+      {
+       "type": "arc",
+       "when": "ext.arch.battery && ext.battery.fill > 0.5",
+       "cx": 0.5,
+       "cy": 0.5,
+       "r": 0.8575,
+       "start": -101.25,
+       "sweep": "(3.75 - 0.11693 / ext.arch.s) * ext.battery.fill / 100 + 2 * 0.11693 / ext.arch.s",
+       "stroke": {
+        "linear": [
+         0.4202844,
+         0.0061803,
+         0.4491895,
+         0.0023749
+        ],
+        "stops": [
+         [
+          0,
+          "=ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864'"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "=ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864'"
+         ],
+         [
+          "0.5 + -0.035 / ext.arch.s",
+          "=mixColor(ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864', '#141414', 0.784314)"
+         ],
+         [
+          1,
+          "=mixColor(ext.battery.soc < 20 ? '#C86464' : ext.battery.soc < 50 ? '#C8C864' : '#64C864', '#141414', 0.784314)"
+         ]
+        ]
+       },
+       "strokeWidth": 0.01,
+       "cap": "butt"
+      },
+      {
+       "type": "path",
+       "d": "M0.3870948 -0.3575998 A0.865 0.865 0 0 1 0.6129052 -0.3575998 M0.3890527 -0.3427281 A0.85 0.85 0 0 1 0.6109473 -0.3427281 M0.3870948 -0.3575998 L0.3872906 -0.3561126 M0.3890527 -0.3427281 L0.3888569 -0.3442153 M0.4095829 -0.3602614 L0.4097397 -0.3587697 M0.4111508 -0.3453436 L0.410994 -0.3468354 M0.4321329 -0.3623335 L0.4322506 -0.3608381 M0.4333098 -0.3473797 L0.4331921 -0.3488751 M0.4547294 -0.3638145 L0.4548079 -0.3623166 M0.4555144 -0.3488351 L0.4554359 -0.350333 M0.4773569 -0.3647036 L0.4773962 -0.3632041 M0.4777496 -0.3497087 L0.4777103 -0.3512082 M0.5 -0.365 L0.5 -0.3635 M0.5 -0.35 L0.5 -0.3515 M0.5226431 -0.3647036 L0.5226038 -0.3632041 M0.5222504 -0.3497087 L0.5222897 -0.3512082 M0.5452706 -0.3638145 L0.5451921 -0.3623166 M0.5444856 -0.3488351 L0.5445641 -0.350333 M0.5678671 -0.3623335 L0.5677494 -0.3608381 M0.5666902 -0.3473797 L0.5668079 -0.3488751 M0.5904171 -0.3602614 L0.5902603 -0.3587697 M0.5888492 -0.3453436 L0.589006 -0.3468354 M0.6129052 -0.3575998 L0.6127094 -0.3561126 M0.6109473 -0.3427281 L0.6111431 -0.3442153",
+       "stroke": "#C8C8C8",
+       "strokeWidth": 0.0005,
+       "cap": "butt"
+      },
+      {
+       "type": "arc",
+       "when": "abs(ext.flow.value) >= 0.01",
+       "cx": 0.5,
+       "cy": 0.5,
+       "r": 0.8575,
+       "start": "-90 - (ext.flow.value < 0 ? -1 : 1) * 0.11693 / ext.arch.s",
+       "sweep": "7.5 * clamp(ext.flow.value, -1, 1) + (ext.flow.value < 0 ? -2 : 2) * 0.11693 / ext.arch.s",
+       "stroke": "=ext.flow.value < 0 ? '#64FF64' : '#6496FF'",
+       "strokeWidth": 0.01,
+       "cap": "butt"
+      },
+      {
+       "type": "group",
+       "x": 0.25,
+       "y": 0.25,
+       "width": 0.5,
+       "height": 0.5,
+       "layers": [
+        {
+         "type": "text",
+         "when": "ext.flow.mode != ''",
+         "text": "{ext.flow.mode}",
+         "arc": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 1.676878,
+          "at": -93.75
+         },
+         "size": 0.02107,
+         "font": "inter",
+         "weight": "bold",
+         "color": "#FFFFFF",
+         "tracking": 0.0838
+        },
+        {
+         "type": "text",
+         "when": "ext.flow.reason != ''",
+         "text": "{ext.flow.reason}",
+         "arc": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 1.676878,
+          "at": -86.25
+         },
+         "size": 0.02107,
+         "font": "inter",
+         "weight": "bold",
+         "color": "#FFFFFF",
+         "tracking": 0.0838
+        },
+        {
+         "type": "text",
+         "when": "ext.arch.battery",
+         "text": "{ext.battery.socText}",
+         "arc": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 1.70597,
+          "at": "-99.4224 - textWidth(ext.battery.socText, 48.8834, 'bold', 'inter') * 0.001158119"
+         },
+         "size": 0.02107,
+         "font": "inter",
+         "weight": "bold",
+         "color": "#FFFFFF"
+        },
+        {
+         "type": "text",
+         "when": "ext.arch.battery",
+         "text": "{ext.battery.voltsText}",
+         "arc": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 1.669678,
+          "at": "-99.342 - (ext.arch.gap + textWidth(ext.battery.ampsAbsText, ext.arch.vaEm, 'bold', 'inter')) / 2 * 0.017157737 / ext.arch.s - textWidth(ext.battery.voltsText, 43.1324, 'bold', 'inter') * 0.001183292"
+         },
+         "size": 0.018592,
+         "font": "inter",
+         "weight": "bold",
+         "color": "#FFFFFF"
+        },
+        {
+         "type": "text",
+         "when": "ext.arch.battery",
+         "text": "{ext.battery.ampsAbsText}",
+         "arc": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "r": 1.669678,
+          "at": "-99.342 + (textWidth(ext.battery.voltsText, ext.arch.vaEm, 'bold', 'inter') + ext.arch.gap) / 2 * 0.017157737 / ext.arch.s - textWidth(ext.battery.ampsAbsText, 43.1324, 'bold', 'inter') * 0.001183292"
+         },
+         "size": 0.018592,
+         "font": "inter",
+         "weight": "bold",
+         "color": "=ext.battery.amps > 0 ? '#64FF64' : ext.battery.amps < 0 ? '#FF6464' : '#FFFFFF'"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "when": "ext.flow.value != null && screen == 'comma4'",
+   "slot": "overHud",
+   "x": 0,
+   "y": 0,
+   "width": "50 / max(476, 240 * view.aspect)",
+   "height": 1,
+   "layers": [
+    {
+     "type": "rect",
+     "when": "!ext.flow.ring",
+     "x": 0,
+     "y": 0,
+     "width": 0.4,
+     "height": 1,
+     "fill": {
+      "linear": [
+       0,
+       0,
+       0,
+       1
+      ],
+      "stops": [
+       [
+        0,
+        "#00000064"
+       ],
+       [
+        "0.6 - 0.6 * max(ext.flow.value, 0)",
+        "#00000064"
+       ],
+       [
+        "0.6 - 0.6 * max(ext.flow.value, 0)",
+        "=ext.flow.value > 0 ? '#6496FF' : '#64FF64'"
+       ],
+       [
+        0.6,
+        "=ext.flow.value > 0 ? '#6496FF' : '#64FF64'"
+       ],
+       [
+        0.6,
+        "#FFFFFF"
+       ],
+       [
+        0.608333,
+        "#FFFFFF"
+       ],
+       [
+        0.608333,
+        "=ext.flow.value > 0 ? '#6496FF' : '#64FF64'"
+       ],
+       [
+        "0.6 + 0.4 * max(-ext.flow.value, 0)",
+        "=ext.flow.value > 0 ? '#6496FF' : '#64FF64'"
+       ],
+       [
+        "0.6 + 0.4 * max(-ext.flow.value, 0)",
+        "#00000064"
+       ],
+       [
+        1,
+        "#00000064"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "path",
+     "when": "!ext.flow.ring",
+     "d": "M0 0.002083 H0.1 M0.3 0.002083 H0.4 M0 0.052083 H0.1 M0.3 0.052083 H0.4 M0 0.102083 H0.1 M0.3 0.102083 H0.4 M0 0.152083 H0.1 M0.3 0.152083 H0.4 M0 0.202083 H0.1 M0.3 0.202083 H0.4 M0 0.252083 H0.1 M0.3 0.252083 H0.4 M0 0.302083 H0.1 M0.3 0.302083 H0.4 M0 0.352083 H0.1 M0.3 0.352083 H0.4 M0 0.402083 H0.1 M0.3 0.402083 H0.4 M0 0.452083 H0.1 M0.3 0.452083 H0.4 M0 0.502083 H0.1 M0.3 0.502083 H0.4 M0 0.552083 H0.1 M0.3 0.552083 H0.4 M0 0.602083 H0.1 M0.3 0.602083 H0.4 M0 0.652083 H0.1 M0.3 0.652083 H0.4 M0 0.702083 H0.1 M0.3 0.702083 H0.4 M0 0.752083 H0.1 M0.3 0.752083 H0.4 M0 0.802083 H0.1 M0.3 0.802083 H0.4 M0 0.852083 H0.1 M0.3 0.852083 H0.4 M0 0.902083 H0.1 M0.3 0.902083 H0.4 M0 0.952083 H0.1 M0.3 0.952083 H0.4",
+     "stroke": "#FFFFFF96",
+     "strokeWidth": 0.004167,
+     "cap": "butt"
+    },
+    {
+     "type": "path",
+     "when": "!ext.flow.ring",
+     "d": "M0 -0.002083 H0.1 M0.3 -0.002083 H0.4 M0 0.047917 H0.1 M0.3 0.047917 H0.4 M0 0.097917 H0.1 M0.3 0.097917 H0.4 M0 0.147917 H0.1 M0.3 0.147917 H0.4 M0 0.197917 H0.1 M0.3 0.197917 H0.4 M0 0.247917 H0.1 M0.3 0.247917 H0.4 M0 0.297917 H0.1 M0.3 0.297917 H0.4 M0 0.347917 H0.1 M0.3 0.347917 H0.4 M0 0.397917 H0.1 M0.3 0.397917 H0.4 M0 0.447917 H0.1 M0.3 0.447917 H0.4 M0 0.497917 H0.1 M0.3 0.497917 H0.4 M0 0.547917 H0.1 M0.3 0.547917 H0.4 M0 0.597917 H0.1 M0.3 0.597917 H0.4 M0 0.647917 H0.1 M0.3 0.647917 H0.4 M0 0.697917 H0.1 M0.3 0.697917 H0.4 M0 0.747917 H0.1 M0.3 0.747917 H0.4 M0 0.797917 H0.1 M0.3 0.797917 H0.4 M0 0.847917 H0.1 M0.3 0.847917 H0.4 M0 0.897917 H0.1 M0.3 0.897917 H0.4 M0 0.947917 H0.1 M0.3 0.947917 H0.4 M0 0.610417 H0.4",
+     "stroke": "#00000096",
+     "strokeWidth": 0.004167,
+     "cap": "butt"
+    },
+    {
+     "type": "arc",
+     "when": "ext.flow.ring && ext.flow.value != 0",
+     "cx": 0.92,
+     "cy": "1 - 39 * min(view.aspect / 476, 1 / 240)",
+     "r": "34 * min(view.aspect / 476, 1 / 240)",
+     "start": "ext.flow.value < 0 ? 84.94 : 95.06",
+     "sweep": "(ext.flow.value < 0 ? 1 : -1) * (180 * (ceil(49 * min(abs(ext.flow.value), 1)) - 1) / 49 + 10.12)",
+     "stroke": "=ext.flow.value < 0 ? '#64FF64' : '#6496FF'",
+     "strokeWidth": "22 * min(view.aspect / 476, 1 / 240)",
+     "cap": "butt"
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "when": "screen == 'comma4'",
+   "pin": {
+    "hud": "screen"
+   },
+   "layers": [
+    {
+     "type": "rect",
+     "when": "ext.show.blindspot",
+     "x": 0,
+     "y": 0,
+     "width": 1,
+     "height": 1,
+     "fill": {
+      "linear": [
+       0,
+       0,
+       1,
+       0
+      ],
+      "stops": [
+       [
+        0,
+        "=smooth(ext.show.blindspot ? (blindspot.left ? 1 : 0) : null, 158.2) > 0.01 ? rgba(255, 0, 0, floor(191.25 * smooth(ext.show.blindspot ? (blindspot.left ? 1 : 0) : null, 158.2) * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))) / 255) : '#FF000000'"
+       ],
+       [
+        "125 / max(476, 240 * view.aspect) / hud.screen.width",
+        "#FF000000"
+       ],
+       [
+        "1 - 125 / max(476, 240 * view.aspect) / hud.screen.width",
+        "#FF000000"
+       ],
+       [
+        1,
+        "=smooth(ext.show.blindspot ? (blindspot.right ? 1 : 0) : null, 158.2) > 0.01 ? rgba(255, 0, 0, floor(191.25 * smooth(ext.show.blindspot ? (blindspot.right ? 1 : 0) : null, 158.2) * (reduceMotion ? 1 : 0.65 + 0.35 * sin(integrate(1) * 120))) / 255) : '#FF000000'"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "group",
+     "when": "ext.complication.text != null",
+     "x": "(1 - 85 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+     "y": "(0.66 + pick(ext.complication.kind, 3, -31.9, 4, -29.0, -39.44) / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height",
+     "width": "80 / max(476, 240 * view.aspect) / hud.screen.width",
+     "height": "pick(ext.complication.kind, 3, 52.7174, 4, 47.9249, 65.1778) / max(240, 476 / view.aspect) / hud.screen.height",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{ext.complication.text}",
+       "x": 0.5,
+       "y": 0,
+       "anchor": "top",
+       "size": 1,
+       "font": "inter",
+       "weight": "bold",
+       "color": "#000000B4",
+       "opacity": "ext.complication.alpha"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "ext.complication.text != null",
+     "x": "(1 - 88 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+     "y": "(0.66 + pick(ext.complication.kind, 3, -34.9, 4, -32.0, -42.44) / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height",
+     "width": "80 / max(476, 240 * view.aspect) / hud.screen.width",
+     "height": "pick(ext.complication.kind, 3, 52.7174, 4, 47.9249, 65.1778) / max(240, 476 / view.aspect) / hud.screen.height",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{ext.complication.text}",
+       "x": 0.5,
+       "y": 0,
+       "anchor": "top",
+       "size": 1,
+       "font": "inter",
+       "weight": "bold",
+       "color": "=ext.complication.color",
+       "opacity": "ext.complication.alpha"
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "when": "ext.complication.text != null",
+     "x": "(1 - 85 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+     "y": "(0.66 + pick(ext.complication.kind, 3, 20.9, 4, 16.0, 21.44) / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height",
+     "width": "80 / max(476, 240 * view.aspect) / hud.screen.width",
+     "height": "23.0039 / max(240, 476 / view.aspect) / hud.screen.height",
+     "layers": [
+      {
+       "type": "text",
+       "text": "{ext.complication.unit}",
+       "x": 0.5,
+       "y": 0,
+       "anchor": "top",
+       "size": 1,
+       "font": "inter",
+       "weight": "bold",
+       "color": "#000000B4",
+       "opacity": "ext.complication.alpha"
+      },
+      {
+       "type": "text",
+       "text": "{ext.complication.unit}",
+       "x": 0.4625,
+       "y": -0.130412,
+       "anchor": "top",
+       "size": 1,
+       "font": "inter",
+       "weight": "bold",
+       "color": "=ext.complication.color",
+       "opacity": "ext.complication.alpha"
+      }
+     ]
+    },
+    {
+     "type": "polygon",
+     "when": "ext.complication.text != null && ext.complication.kind == 1",
+     "opacity": "ext.complication.alpha",
+     "points": [
+      [
+       "(1 - 20 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+       "(0.66 + -32.44 / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height"
+      ],
+      [
+       "(1 - 45 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+       "(0.66 + -52.44 / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height"
+      ],
+      [
+       "(1 - 70 / max(476, 240 * view.aspect) - hud.screen.x) / hud.screen.width",
+       "(0.66 + -32.44 / max(240, 476 / view.aspect) - hud.screen.y) / hud.screen.height"
+      ]
+     ],
+     "fill": "#C9223196"
+    },
+    {
+     "type": "group",
+     "x": "(hud.confidenceBall.x - hud.screen.x) / hud.screen.width",
+     "y": "(hud.confidenceBall.y - hud.screen.y) / hud.screen.height",
+     "width": "hud.confidenceBall.width / hud.screen.width",
+     "height": "hud.confidenceBall.height / hud.screen.height",
+     "layers": [
+      {
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "width": 1,
+       "height": 1,
+       "fill": {
+        "linear": [
+         0,
+         0,
+         1,
+         0
+        ],
+        "stops": [
+         [
+          0,
+          "#000000"
+         ],
+         [
+          0.333333,
+          "=status == 'lat_only' || status == 'long_only' ? (status == 'lat_only' ? '#007676' : '#581063') : '#000000'"
+         ],
+         [
+          0.666667,
+          "=status == 'lat_only' || status == 'long_only' ? (status == 'lat_only' ? '#007676' : '#581063') : '#000000'"
+         ],
+         [
+          1,
+          "=status == 'lat_only' || status == 'long_only' ? (status == 'lat_only' ? '#003B3B' : '#2C0831') : '#000000'"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "circle",
+       "cx": "1 - 0.1 * hud.confidenceBall.height / (hud.confidenceBall.width * view.aspect)",
+       "cy": "1 - clamp((ext.confidence + 0.5) / 1.5, 0, 1) + 0.1",
+       "r": "0.1",
+       "fill": {
+        "linear": [
+         0,
+         0,
+         0,
+         1
+        ],
+        "stops": [
+         [
+          0,
+          "=status == 'disengaged' || status == 'unknown' ? '#323232' : status == 'override' ? '#FFFFFF' : ext.confidence > 0.5 ? '#00FFCC' : ext.confidence > 0.2 ? '#FFC800' : '#FF0015'"
+         ],
+         [
+          1,
+          "=status == 'disengaged' || status == 'unknown' ? '#0D0D0D' : status == 'override' ? '#525252' : ext.confidence > 0.5 ? '#00FF26' : ext.confidence > 0.2 ? '#FF7300' : '#FF0059'"
+         ]
+        ]
+       }
+      }
+     ]
     }
    ]
   }

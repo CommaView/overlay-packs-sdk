@@ -2,14 +2,15 @@
   "sdk": 1,
   "id": "dragonpilot-hud",
   "name": "dragonpilot HUD: rainbow path, lead and radar stats, torque",
-  "version": "0.2.2",
+  "version": "0.2.9",
   "author": "CommaView",
   "forks": ["dragonpilot"],
-  "description": "dragonpilot's own comma 3X onroad additions that CommaView doesn't export: its rainbow path, the lead's speed, distance and time to reach it, the radar's tracking points, the blinker and blind spot borders, and the torque bar. dragonpilot (dragonpilot/dragonpilot) only; its ALKA status is the runtime's own.",
+  "designs": ["comma3x", "comma4"],
+  "description": "dragonpilot's own comma 3X onroad additions that CommaView doesn't export: its rainbow path, the lead's speed, distance and time to reach it, the radar's tracking points, the blinker and blind spot borders, and the torque bar. dragonpilot (dragonpilot/dragonpilot) only; its ALKA status is the runtime's own. Its wheel icon is dragonpilot's (© Rick Lan / dragonpilot, used under dragonpilot's LICENSE.md). For dragonpilot's own look: drawn on the app's comma 3X and comma four designs, which match dragonpilot's screen, and never on CommaView's own design.",
   "license": "MIT",
   "runtime": {
     "entry": "export.py",
-    "services": ["liveTracks", "controlsState", "carOutput"],
+    "services": ["liveTracks", "controlsState", "carOutput", "selfdriveState"],
     "requiresModules": ["dragonpilot.selfdrive.ui.dashy_qr"]
   },
   "overlay": "overlay.json"

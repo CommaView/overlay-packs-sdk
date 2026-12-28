@@ -152,6 +152,9 @@ def lead_layers():
     # A car's outline, 1.9 m by 1.45 m where the lead is, padded: CommaView's lock-on brackets.
     "pin": {"lead": True, "size": [2.5, 1.9]},
     "y": 0.004,
+    # Drawn while the lead's point is within a quarter of the view above or below it (a close lead's sits below the
+    # view), where level 3 alone would draw it to half the view's height out.
+    "opacity": "pin.y >= -0.25 && pin.y <= 1.25 ? 1 : 0",
     "layers": [
       {
         "type": "rect",
@@ -792,8 +795,10 @@ def alert():
     "height": 0.16,
     "aspect": 4.2,
     "anchor": "top",
-    # Faded in over a quarter second when its words change (since() remembers them from frame to frame).
-    "opacity": "ease(clamp(since(alert.text1) / 250, 0, 1))",
+    # Faded in over a quarter second when its words change (since() remembers them from frame to frame). It watches
+    # them only while the card is shown (null, which since() holds through, while it isn't), so a card is faded in
+    # when its words differ from the last card's.
+    "opacity": f"ease(clamp(since({shown} ? alert.text1 : null) / 250, 0, 1))",
     "layers": [
       {
         "type": "rect",
@@ -899,6 +904,7 @@ def overlay():
   return {
     "format": 1,
     "id": "commaview-overlay",
+    "level": 3,
     "standalone": True,
     # Offered in the app's Display settings as a design of its own: the road camera and this pack, the app's alerts on
     # top. Added over another design, it draws there too (`design` is false then).

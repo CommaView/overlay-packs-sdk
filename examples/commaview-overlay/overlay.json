@@ -1,6 +1,7 @@
 {
  "format": 1,
  "id": "commaview-overlay",
+ "level": 3,
  "standalone": true,
  "design": {
   "name": "CommaView, as a pack"
@@ -303,6 +304,7 @@
     ]
    },
    "y": 0.004,
+   "opacity": "pin.y >= -0.25 && pin.y <= 1.25 ? 1 : 0",
    "layers": [
     {
      "type": "rect",
@@ -1389,7 +1391,7 @@
    "height": 0.16,
    "aspect": 4.2,
    "anchor": "top",
-   "opacity": "ease(clamp(since(alert.text1) / 250, 0, 1))",
+   "opacity": "ease(clamp(since(!design && alert && alert.size != 'full' ? alert.text1 : null) / 250, 0, 1))",
    "layers": [
     {
      "type": "rect",
