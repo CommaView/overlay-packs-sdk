@@ -20,6 +20,18 @@ made only here would be overwritten by the next sync.
   does with it.
 - Keep a change to one topic.
 
+## Contribute a gallery design
+
+1. Build an original layout using built-in widgets. In **Your designs**, open its menu and choose
+   **Copy design code**. Paste it into a new design to verify the layout.
+2. Check every label and setting before sharing. The code contains readable text, including custom
+   captions. Remove personal details and use only content you have permission to publish.
+3. Open a pull request with your code, a short name, preferred public credit, and what the layout
+   demonstrates. Describe what happens when optional data is missing. You can propose the addition
+   in a Markdown file with the code in a fenced block. No screenshots of real drives are required.
+4. A maintainer reviews the design, checks its import in the app and ports accepted examples to
+   [gallery.html](gallery.html) through the sync process above. The offline gallery never uploads a design.
+
 ## Your own packs
 
 You don't need a pull request to share a pack: submit its `.cvpack` at my.commaview.com › Packs (see

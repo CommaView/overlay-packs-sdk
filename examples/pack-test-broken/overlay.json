@@ -1,6 +1,7 @@
 {
   "format": 1,
   "id": "pack-test-broken",
+  "level": 3,
   "layers": [
     {
       "type": "badge",

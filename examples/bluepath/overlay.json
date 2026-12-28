@@ -1,6 +1,7 @@
 {
   "format": 1,
   "id": "bluepath",
+  "level": 3,
   "layers": [
     {
       "type": "pathFill",

@@ -1,14 +1,15 @@
 {
   "sdk": 1,
   "id": "carrot-hud",
-  "name": "carrotpilot HUD: follow distance, speed limit, lead",
-  "version": "0.2.0",
+  "name": "carrotpilot HUD: follow distance, speed limit",
+  "version": "0.4.1",
   "author": "CommaView (example pack)",
-  "description": "carrotpilot's own comma 3X onroad additions that CommaView doesn't export: the follow-distance line across the path with its distance beside it, the speed limit and speed camera box (LIMIT / CAM, blinking red and yellow for a camera) from carrotMan, and the radar distance box at the lead car. carrotpilot (ajouatom/openpilot) only.",
+  "designs": ["comma3x", "comma4"],
+  "description": "carrotpilot's own comma 3X onroad additions that CommaView doesn't export: the follow-distance line across the path with its distance beside it, the speed limit and speed camera box (LIMIT / CAM, blinking red and yellow for a camera) from carrotMan, over CommaView's carrotpilot comma 3X design. carrotpilot (ajouatom/openpilot) only. For carrotpilot's own look: drawn on the app's comma 3X and comma four designs, which match carrotpilot's screen, and never on CommaView's own design.",
   "license": "MIT",
   "runtime": {
     "entry": "export.py",
-    "services": ["longitudinalPlan", "carrotMan"],
+    "services": ["longitudinalPlan", "carrotMan", "carState"],
     "requiresModules": ["openpilot.selfdrive.ui.carrot_param_cache"]
   },
   "overlay": "overlay.json"

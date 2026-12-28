@@ -1,6 +1,7 @@
 {
   "format": 1,
   "id": "shapes",
+  "level": 3,
   "standalone": true,
   "images": {
     "arrow": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQ0lEQVR4nGNgoCX4f0LjPwgPjAEwzWQbQpEB6JpJNoQiA3BpJtoQigwgpJmgIRQZQKxmnIZQZACpmjEMocgAcjXDMAAd5ncQ8RjVMQAAAABJRU5ErkJggg=="

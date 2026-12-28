@@ -51,7 +51,10 @@ if (($#)); then
     packs+=("$EXAMPLES/$id/")
   done
 else
-  packs=("$EXAMPLES"/*/)
+  # Every folder with a manifest: not Python's __pycache__ (the builds import the examples' shared fork_ui.py).
+  for pack in "$EXAMPLES"/*/; do
+    [[ -f "$pack/manifest.json" ]] && packs+=("$pack")
+  done
 fi
 
 mkdir -p "$OUT"

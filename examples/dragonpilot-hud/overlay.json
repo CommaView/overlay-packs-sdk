@@ -1,8 +1,15 @@
 {
  "format": 1,
- "level": 2,
+ "level": 3,
  "id": "dragonpilot-hud",
+ "images": {
+  "wheel": "data:image/png;base64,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"
+ },
  "hide": [
+  {
+   "part": "header",
+   "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed"
+  },
   {
    "part": "speed",
    "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed"
@@ -12,12 +19,12 @@
    "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed"
   },
   {
-   "part": "wheel",
+   "part": "driverMonitor",
    "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed"
   },
   {
-   "part": "driverMonitor",
-   "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed"
+   "part": "wheel",
+   "when": "screen == 'comma3x' && ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed || screen == 'comma3x' && !experimental && !(ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed)"
   }
  ],
  "layers": [
@@ -26,77 +33,78 @@
    "when": "screen == 'comma3x' && ext.rainbow",
    "gradient": [
     [
-     0.2,
-     "=rgba(round(255 * clamp(abs(((3 * 0.8 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.8 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.8 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.210526,
+     "=rgba(255 * clamp(abs(((3 * 15 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 15 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 15 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.2533,
-     "=rgba(round(255 * clamp(abs(((3 * 0.7467 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.7467 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.7467 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.263158,
+     "=rgba(255 * clamp(abs(((3 * 14 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 14 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 14 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.3067,
-     "=rgba(round(255 * clamp(abs(((3 * 0.6933 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.6933 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.6933 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.315789,
+     "=rgba(255 * clamp(abs(((3 * 13 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 13 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 13 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.36,
-     "=rgba(round(255 * clamp(abs(((3 * 0.64 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.64 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.64 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.368421,
+     "=rgba(255 * clamp(abs(((3 * 12 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 12 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 12 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.4133,
-     "=rgba(round(255 * clamp(abs(((3 * 0.5867 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.5867 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.5867 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.421053,
+     "=rgba(255 * clamp(abs(((3 * 11 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 11 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 11 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.4667,
-     "=rgba(round(255 * clamp(abs(((3 * 0.5333 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.5333 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.5333 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.473684,
+     "=rgba(255 * clamp(abs(((3 * 10 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 10 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 10 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.52,
-     "=rgba(round(255 * clamp(abs(((3 * 0.48 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.48 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.48 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.526316,
+     "=rgba(255 * clamp(abs(((3 * 9 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 9 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 9 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.5733,
-     "=rgba(round(255 * clamp(abs(((3 * 0.4267 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.4267 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.4267 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.578947,
+     "=rgba(255 * clamp(abs(((3 * 8 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 8 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 8 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.6267,
-     "=rgba(round(255 * clamp(abs(((3 * 0.3733 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.3733 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.3733 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.631579,
+     "=rgba(255 * clamp(abs(((3 * 7 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 7 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 7 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.68,
-     "=rgba(round(255 * clamp(abs(((3 * 0.32 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.32 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.32 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.684211,
+     "=rgba(255 * clamp(abs(((3 * 6 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 6 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 6 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.7333,
-     "=rgba(round(255 * clamp(abs(((3 * 0.2667 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.2667 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.2667 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.736842,
+     "=rgba(255 * clamp(abs(((3 * 5 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 5 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 5 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.7867,
-     "=rgba(round(255 * clamp(abs(((3 * 0.2133 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.2133 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.2133 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.789474,
+     "=rgba(255 * clamp(abs(((3 * 4 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 4 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 4 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.84,
-     "=rgba(round(255 * clamp(abs(((3 * 0.16 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.16 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.16 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.842105,
+     "=rgba(255 * clamp(abs(((3 * 3 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 3 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 3 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.8933,
-     "=rgba(round(255 * clamp(abs(((3 * 0.1067 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.1067 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.1067 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.894737,
+     "=rgba(255 * clamp(abs(((3 * 2 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 2 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 2 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
-     0.9467,
-     "=rgba(round(255 * clamp(abs(((3 * 0.0533 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.0533 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.0533 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     0.947368,
+     "=rgba(255 * clamp(abs(((3 * 1 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 1 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 1 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ],
     [
      1.0,
-     "=rgba(round(255 * clamp(abs(((3 * 0.0 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1)), round(255 * clamp(2 - abs(((3 * 0.0 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1)), round(255 * clamp(2 - abs(((3 * 0.0 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1)), 0.5)"
+     "=rgba(255 * clamp(abs(((3 * 0 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 3) - 1, 0, 1), 255 * clamp(2 - abs(((3 * 0 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 2), 0, 1), 255 * clamp(2 - abs(((3 * 0 / 19 + (integrate(max(0.01, car.vEgo)) / 20)) % 1) * 6 - 4), 0, 1), 0.5)"
     ]
    ]
   },
   {
    "type": "group",
    "when": "screen == 'comma3x'",
+   "slot": "underRoad",
    "repeat": {
     "over": "ext.tracks",
-    "max": 22
+    "max": 52
    },
    "pin": {
     "car": [
@@ -105,9 +113,9 @@
     ]
    },
    "anchor": "topLeft",
-   "y": -0.0196,
-   "width": 0.1543,
-   "height": 0.1804,
+   "y": "-20 / max(1020, 2100 / view.aspect)",
+   "width": "324 / max(2100, 1020 * view.aspect)",
+   "height": "184 / max(1020, 2100 / view.aspect)",
    "layers": [
     {
      "type": "circle",
@@ -118,38 +126,14 @@
     },
     {
      "type": "text",
-     "text": "ID: {item.id|int}",
+     "text": "ID: {item.id|int}\nd: {item.d * (metric ? 1 : 3.28084)|0.00} {metric ? 'm' : 'ft'}\ny: {item.y * (metric ? 1 : 3.28084)|0.00} {metric ? 'm' : 'ft'}\ndV: {item.v * (metric ? 1 : 2.23694)|0.00} {metric ? 'm/s' : 'mph'}",
      "x": 0.0463,
-     "y": 0.0,
+     "y": 0,
      "anchor": "topLeft",
-     "size": 0.2174,
-     "color": "#FFFFFF"
-    },
-    {
-     "type": "text",
-     "text": "d: {item.d * (metric ? 1 : 3.28084)|0.00} {metric ? 'm' : 'ft'}",
-     "x": 0.0463,
-     "y": 0.2174,
-     "anchor": "topLeft",
-     "size": 0.2174,
-     "color": "#FFFFFF"
-    },
-    {
-     "type": "text",
-     "text": "y: {item.y * (metric ? 1 : 3.28084)|0.00} {metric ? 'm' : 'ft'}",
-     "x": 0.0463,
-     "y": 0.4348,
-     "anchor": "topLeft",
-     "size": 0.2174,
-     "color": "#FFFFFF"
-    },
-    {
-     "type": "text",
-     "text": "dV: {item.v * (metric ? 1 : 2.23694)|0.00} {metric ? 'm/s' : 'mph'}",
-     "x": 0.0463,
-     "y": 0.6522,
-     "anchor": "topLeft",
-     "size": 0.2174,
+     "size": 0.2084,
+     "font": "inter",
+     "weight": "medium",
+     "lineHeight": 1.0433,
      "color": "#FFFFFF"
     }
    ]
@@ -161,9 +145,10 @@
     "lead": 1
    },
    "anchor": "top",
-   "y": 0.0529,
-   "width": 0.5143,
-   "height": 0.1275,
+   "x": "clamp(pin.x, -30 / max(2100, 1020 * view.aspect), 1 - (30 + (clamp(750 / (lead.distance / 3 + 30), 15, 30) * 2.35) / 2) / max(2100, 1020 * view.aspect)) - pin.x",
+   "y": "min(pin.y, 1 - (30 + 0.6 * (clamp(750 / (lead.distance / 3 + 30), 15, 30) * 2.35)) / max(1020, 2100 / view.aspect)) - pin.y + (clamp(750 / (lead.distance / 3 + 30), 15, 30) * 2.35) / max(1020, 2100 / view.aspect)",
+   "width": "1080 / max(2100, 1020 * view.aspect)",
+   "height": "140 / max(1020, 2100 / view.aspect)",
    "layers": [
     {
      "type": "text",
@@ -171,7 +156,9 @@
      "x": 0.5,
      "y": 0,
      "anchor": "top",
-     "size": 0.3077,
+     "size": 0.2739,
+     "font": "inter",
+     "weight": "medium",
      "color": "#FFFFFF"
     },
     {
@@ -179,9 +166,11 @@
      "when": "car.vEgo > 0 && lead.distance / car.vEgo < 5",
      "text": "{lead.distance / car.vEgo|0.0}s",
      "x": 0.5,
-     "y": 0.3077,
+     "y": 0.2857,
      "anchor": "top",
-     "size": 0.6154,
+     "size": 0.5477,
+     "font": "inter",
+     "weight": "medium",
      "color": "#FFFFFF"
     }
    ]
@@ -193,9 +182,10 @@
     "lead": 2
    },
    "anchor": "top",
-   "y": 0.0529,
-   "width": 0.5143,
-   "height": 0.1275,
+   "x": "clamp(pin.x, -30 / max(2100, 1020 * view.aspect), 1 - (30 + (clamp(750 / (lead2.distance / 3 + 30), 15, 30) * 2.35) / 2) / max(2100, 1020 * view.aspect)) - pin.x",
+   "y": "min(pin.y, 1 - (30 + 0.6 * (clamp(750 / (lead2.distance / 3 + 30), 15, 30) * 2.35)) / max(1020, 2100 / view.aspect)) - pin.y + (clamp(750 / (lead2.distance / 3 + 30), 15, 30) * 2.35) / max(1020, 2100 / view.aspect)",
+   "width": "1080 / max(2100, 1020 * view.aspect)",
+   "height": "140 / max(1020, 2100 / view.aspect)",
    "layers": [
     {
      "type": "text",
@@ -203,7 +193,9 @@
      "x": 0.5,
      "y": 0,
      "anchor": "top",
-     "size": 0.3077,
+     "size": 0.2739,
+     "font": "inter",
+     "weight": "medium",
      "color": "#FFFFFF"
     },
     {
@@ -211,9 +203,11 @@
      "when": "car.vEgo > 0 && lead2.distance / car.vEgo < 5",
      "text": "{lead2.distance / car.vEgo|0.0}s",
      "x": 0.5,
-     "y": 0.3077,
+     "y": 0.2857,
      "anchor": "top",
-     "size": 0.6154,
+     "size": 0.5477,
+     "font": "inter",
+     "weight": "medium",
      "color": "#FFFFFF"
     }
    ]
@@ -227,7 +221,7 @@
    "layers": [
     {
      "type": "rect",
-     "when": "floor(integrate(ext.blinker.left && blindspot.left ? 4 : 2, !ext.blinker.left) + (integrate(blindspot.left && !ext.blinker.left ? 1 : 0, !(ext.blinker.left || blindspot.left)) > 0 ? 1 : 0)) % 2 == 1 ? (ext.blinker.left || blindspot.left) : (blindspot.left && !ext.blinker.left)",
+     "when": "toggle(((ext.blinker.left || blindspot.left) ? 1 : 0) * (1 + floor(since((ext.blinker.left || blindspot.left)) / 50)), ext.blinker.left && blindspot.left ? 5 : 10, ext.blinker.left ? null : blindspot.left)",
      "x": 0,
      "y": "4 * (hud.borderWidth / hud.border.height)",
      "width": "(-hud.border.x / hud.border.width)",
@@ -236,7 +230,7 @@
     },
     {
      "type": "rect",
-     "when": "floor(integrate(ext.blinker.right && blindspot.right ? 4 : 2, !ext.blinker.right) + (integrate(blindspot.right && !ext.blinker.right ? 1 : 0, !(ext.blinker.right || blindspot.right)) > 0 ? 1 : 0)) % 2 == 1 ? (ext.blinker.right || blindspot.right) : (blindspot.right && !ext.blinker.right)",
+     "when": "toggle(((ext.blinker.right || blindspot.right) ? 1 : 0) * (1 + floor(since((ext.blinker.right || blindspot.right)) / 50)), ext.blinker.right && blindspot.right ? 5 : 10, ext.blinker.right ? null : blindspot.right)",
      "x": "1 - (-hud.border.x / hud.border.width)",
      "y": "4 * (hud.borderWidth / hud.border.height)",
      "width": "(-hud.border.x / hud.border.width)",
@@ -247,8 +241,8 @@
   },
   {
    "type": "group",
-   "when": "screen == 'comma3x' && !(ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed)",
-   "opacity": "smooth(ext.torqueBar ? 1 : 0, 100)",
+   "when": "screen == 'comma3x' && ext.torqueCar && !(ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed) && ext.torque != null",
+   "slot": "overHud",
    "height": 2,
    "layers": [
     {
@@ -257,50 +251,77 @@
      "layers": [
       {
        "type": "arc",
-       "cx": 0.5152,
-       "cy": "(1020 + 4800 - (88 + 16 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1))) / 4080",
-       "r": "(4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) / 4080",
-       "strokeWidth": "(56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 4080",
-       "start": "-96.35 + (((56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) * 57.2958)",
-       "sweep": "12.7 - 2 * (((56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) * 57.2958)",
-       "stroke": "=ext.torqueEngaged ? rgba(255, 255, 255, 0.25 + 0.25 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) : '#FFFFFF26'"
+       "cx": "0.5 + 32 / max(2100, 1020 * view.aspect)",
+       "cy": "0.25 + (4800 - (88 + 16 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1))) / (4 * max(1020, 2100 / view.aspect))",
+       "r": "(4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) / (4 * max(1020, 2100 / view.aspect))",
+       "strokeWidth": "(56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / (4 * max(1020, 2100 / view.aspect))",
+       "start": "-90 - (12.7 * smooth(ext.torqueShown, 123.3) > 12.5 ? 12.5532 : 12.7 * smooth(ext.torqueShown, 123.3)) / 2 + (((56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) * 57.2958)",
+       "sweep": "max(0.001, (12.7 * smooth(ext.torqueShown, 123.3) > 12.5 ? 12.5532 : 12.7 * smooth(ext.torqueShown, 123.3)) - 2 * (((56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) * 57.2958))",
+       "stroke": "=rgba(255, 255, 255, floor(255 * ((ext.torqueEngaged ? 1 : 0) * (0.25 + 0.25 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) + (1 - (ext.torqueEngaged ? 1 : 0)) * 0.15) * smooth(ext.torqueShown, 123.3)) / 255)"
       },
       {
        "type": "arc",
-       "cx": 0.5152,
-       "cy": "(1020 + 4800 - (88 + 16 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1))) / 4080",
-       "r": "(4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) / 4080",
-       "strokeWidth": "(56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 4080",
-       "start": "-90 + (smooth(ext.torque, 100) < 0 ? -1 : 1) * (((56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) * 57.2958)",
-       "sweep": "(smooth(ext.torque, 100) < 0 ? -1 : 1) * max(0, 6.35 * min(abs(smooth(ext.torque, 100)), 1) - 2 * (((56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 100)) - 0.5) * 2, 0, 1)) / 2) * 57.2958))",
+       "cx": "0.5 + 32 / max(2100, 1020 * view.aspect)",
+       "cy": "0.25 + (4800 - (88 + 16 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1))) / (4 * max(1020, 2100 / view.aspect))",
+       "r": "(4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) / (4 * max(1020, 2100 / view.aspect))",
+       "strokeWidth": "(56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / (4 * max(1020, 2100 / view.aspect))",
+       "start": "-90 + (smooth(ext.torque, 123.3) < 0 ? -1 : 1) * (((56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) * 57.2958)",
+       "sweep": "(smooth(ext.torque, 123.3) < 0 ? -1 : 1) * max(0.001, 6.35 * smooth(ext.torqueShown, 123.3) * min(abs(smooth(ext.torque, 123.3)), 1) - 2 * (((56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2 - 28) / (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2) * 57.2958))",
        "stroke": {
         "linear": [
-         0.5,
+         "0.5 + 30 / (2 * (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2))",
          0,
-         "0.5 + 0.0359 * (smooth(ext.torque, 100) < 0 ? -1 : 1)",
+         "0.5 + (30 + (smooth(ext.torque, 123.3) < 0 ? -1 : 1) * 0.65 * ((4772 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1))) * sin(6.35 * smooth(ext.torqueShown, 123.3)) + 28)) / (2 * (4800 + (56 + 168 * clamp((abs(smooth(ext.torque, 123.3)) - 0.5) * 2, 0, 1)) / 2))",
          0
         ],
         "stops": [
          [
           0,
-          "=ext.torqueEngaged ? mixColor('#FFFFFF', '#FF7300', clamp((abs(smooth(ext.torque, 100)) - 0.75) * 4, 0, 1)) : '#FFFFFF59'"
+          "=mixColor(rgba(255, 255, 255, floor(255 * 0.35 * smooth(ext.torqueShown, 123.3)) / 255), rgba(255, 255 * (1 - clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1) * (1 - 0.4509804 * clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1))), 255 * (1 - clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1))), (ext.torqueEngaged ? 1 : 0))"
          ],
          [
           1,
-          "=ext.torqueEngaged ? mixColor('#FFFFFF', '#FFC800', clamp((abs(smooth(ext.torque, 100)) - 0.75) * 4, 0, 1)) : '#FFFFFF59'"
+          "=mixColor(rgba(255, 255, 255, floor(255 * 0.35 * smooth(ext.torqueShown, 123.3)) / 255), rgba(255, 255 * (1 - clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1) * (1 - 0.7843136 * clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1))), 255 * (1 - clamp((abs(smooth(ext.torque, 123.3)) - 0.75) * 4, 0, 1))), (ext.torqueEngaged ? 1 : 0))"
          ]
         ]
        }
       },
       {
        "type": "circle",
-       "when": "abs(smooth(ext.torque, 100)) < 0.5",
-       "cx": 0.5152,
-       "cy": 0.2216,
-       "r": 0.0049,
-       "fill": "#B6B6B6E6"
+       "when": "abs(smooth(ext.torque, 123.3)) < 0.5",
+       "cx": "0.5 + 32 / max(2100, 1020 * view.aspect)",
+       "cy": "0.25 - 116 / (4 * max(1020, 2100 / view.aspect))",
+       "r": "20 / (4 * max(1020, 2100 / view.aspect))",
+       "fill": "=rgba(182, 182, 182, floor(255 * 0.9 * smooth(ext.torqueShown, 123.3)) / 255)"
       }
      ]
+    }
+   ]
+  },
+  {
+   "type": "group",
+   "when": "screen == 'comma3x' && !experimental && !(ext.hideHudSpeed > 0 && car.vEgo > ext.hideHudSpeed)",
+   "pin": {
+    "hud": "wheel"
+   },
+   "aspect": 1,
+   "anchor": "center",
+   "layers": [
+    {
+     "type": "circle",
+     "cx": 0.5,
+     "cy": 0.5,
+     "r": 0.5,
+     "fill": "#000000A6"
+    },
+    {
+     "type": "image",
+     "image": "wheel",
+     "x": 0.125,
+     "y": 0.125,
+     "width": 0.75,
+     "height": 0.75,
+     "opacity": "ext.engageable == false ? 0.7059 : 1"
     }
    ]
   }
